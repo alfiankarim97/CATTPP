@@ -29,10 +29,10 @@ export const RegulationMasteryView: React.FC<RegulationMasteryViewProps> = ({ on
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
               <Scale className="w-5 h-5 text-purple-600" />
-              Materi Dasar & Regulasi TPP
+              Materi Dasar TKA & Regulasi TPP
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">
-              Ringkasan regulasi inti yang paling sering diujikan pada CAT Pendamping Desa 2026/2027
+              Ringkasan 3 klaster Tes Kemampuan Akademik (TWK, Verbal, Numerik) dan 3 klaster Teknis Desa
             </p>
           </div>
         </div>

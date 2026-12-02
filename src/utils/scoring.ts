@@ -13,7 +13,8 @@ export function calculateExamResult(
   timeSpentSeconds: number
 ): ExamResult {
   const totalQuestions = pkg.questions.length;
-  const pointsPerQuestion = totalQuestions > 0 ? Number((100 / totalQuestions).toFixed(2)) : 0;
+  const pointsPerQuestion =
+    totalQuestions > 0 ? Number((100 / totalQuestions).toFixed(2)) : 0;
 
   let correctAnswers = 0;
   let wrongAnswers = 0;
@@ -29,11 +30,12 @@ export function calculateExamResult(
       subtopicWrongs: Record<string, number>;
     }
   > = {
-    regulasi: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    keuangan: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    prioritas: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    bumdes: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    tupoksi: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
+    twk: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
+    tka_verbal: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
+    tka_numerik: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
+    regulasi_keuangan: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
+    pemberdayaan_bumdes: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
+    tupoksi_etika: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
   };
 
   for (const q of pkg.questions) {

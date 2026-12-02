@@ -15,6 +15,9 @@ interface GuideViewProps {
 }
 
 export const GuideView: React.FC<GuideViewProps> = ({ onStartSimulation }) => {
+  const tkaCategories = CATEGORIES.filter((c) => c.group === 'TKA');
+  const teknisCategories = CATEGORIES.filter((c) => c.group === 'Teknis Desa');
+
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-slate-100 py-6 sm:py-8 px-4">
       <div className="max-w-4xl mx-auto space-y-5 animate-in fade-in">
@@ -25,12 +28,11 @@ export const GuideView: React.FC<GuideViewProps> = ({ onStartSimulation }) => {
             Panduan Simulasi CAT TPP 2026/2027
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold">
-            Tata Cara & Aturan Simulasi CAT Pendamping Desa
+            Tata Cara & Kisi-Kisi Lengkap CAT Pendamping Desa
           </h1>
           <p className="text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-            Aplikasi ini dirancang untuk melatih kecepatan, ketepatan regulasi, dan kepekaan
-            studi kasus lapangan menghadapi Seleksi Pengadaan Baru Tenaga Pendamping Profesional
-            (TPP) Kemendesa PDT.
+            Menggabungkan 50% Tes Kemampuan Akademik (TWK, Verbal/Silogisme, Numerik/Deret) dan
+            50% Kompetensi Teknis Desa & TPP sesuai standar ujian CAT Kemendesa PDT.
           </p>
         </div>
 
@@ -40,10 +42,10 @@ export const GuideView: React.FC<GuideViewProps> = ({ onStartSimulation }) => {
             <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
               <Clock className="w-5 h-5" />
             </div>
-            <h3 className="font-extrabold text-sm text-slate-900">5 Paket • 25 Soal/Paket</h3>
+            <h3 className="font-extrabold text-sm text-slate-900">5 Paket • 30 Soal/Paket</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Setiap paket terdiri dari 25 soal pilihan ganda (5 klaster × 5 soal) dengan durasi 30
-              menit. Total 125 soal unik.
+              Setiap paket berisi 30 soal (15 soal TKA + 15 soal Teknis Desa) dengan durasi 35
+              menit. Total 150 soal unik.
             </p>
           </div>
 
@@ -55,8 +57,8 @@ export const GuideView: React.FC<GuideViewProps> = ({ onStartSimulation }) => {
               Passing Grade {PASSING_GRADE_TOTAL}
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Setiap jawaban benar bernilai 4.0 poin (maksimal 100.0). Jawaban salah atau kosong
-              bernilai 0 poin (tidak ada minus).
+              Skala nilai 0–100 (bobot ~3.33 poin/soal benar). Jawaban salah atau kosong bernilai
+              0 poin tanpa penalti minus.
             </p>
           </div>
 
@@ -66,38 +68,64 @@ export const GuideView: React.FC<GuideViewProps> = ({ onStartSimulation }) => {
             </div>
             <h3 className="font-extrabold text-sm text-slate-900">Mode Drilling Khusus</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Soal yang salah dari pengerjaan terakhir otomatis dikumpulkan ke Mode Drilling agar
-              bisa dilatih ulang sampai 0 salah.
+              Soal TKA maupun Teknis yang keliru otomatis masuk ke Mode Drilling agar bisa dilatih
+              ulang hingga 0 salah.
             </p>
           </div>
         </div>
 
-        {/* 5 Klaster Materi */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-4">
-          <h2 className="font-extrabold text-base text-slate-900">
-            5 Klaster Materi CAT TPP yang Diujikan
-          </h2>
-          <div className="space-y-3">
-            {CATEGORIES.map((cat, idx) => (
-              <div
-                key={cat.id}
-                className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70"
-              >
-                <span className="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
-                  {idx + 1}
-                </span>
-                <div>
-                  <div className="font-bold text-sm text-slate-900">{cat.name}</div>
-                  <div className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                    {cat.description}
+        {/* 6 Klaster Materi (2 Pilar) */}
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-5">
+          <div>
+            <h2 className="font-extrabold text-base text-slate-900">
+              Pilar 1: Tes Kemampuan Akademik / Dasar (50% • 15 Soal/Paket)
+            </h2>
+            <div className="space-y-2.5 mt-3">
+              {tkaCategories.map((cat, idx) => (
+                <div
+                  key={cat.id}
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                    {idx + 1}
+                  </span>
+                  <div>
+                    <div className="font-bold text-sm text-slate-900">{cat.name}</div>
+                    <div className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      {cat.description}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-extrabold text-base text-slate-900">
+              Pilar 2: Kompetensi Teknis Desa & TPP (50% • 15 Soal/Paket)
+            </h2>
+            <div className="space-y-2.5 mt-3">
+              {teknisCategories.map((cat, idx) => (
+                <div
+                  key={cat.id}
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/70"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                    {idx + 4}
+                  </span>
+                  <div>
+                    <div className="font-bold text-sm text-slate-900">{cat.name}</div>
+                    <div className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                      {cat.description}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Keyboard Shortcuts & Tips */}
+        {/* Keyboard Shortcuts */}
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-3">
           <h2 className="font-extrabold text-base text-slate-900 flex items-center gap-2">
             <Keyboard className="w-5 h-5 text-sky-600" />

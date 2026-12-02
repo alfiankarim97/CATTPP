@@ -1,11 +1,12 @@
 export type OptionKey = 'A' | 'B' | 'C' | 'D';
 
 export type CategoryId =
-  | 'regulasi'
-  | 'keuangan'
-  | 'prioritas'
-  | 'bumdes'
-  | 'tupoksi';
+  | 'twk'
+  | 'tka_verbal'
+  | 'tka_numerik'
+  | 'regulasi_keuangan'
+  | 'pemberdayaan_bumdes'
+  | 'tupoksi_etika';
 
 export interface QuestionOption {
   key: OptionKey;

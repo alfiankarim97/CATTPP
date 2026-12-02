@@ -3,122 +3,290 @@ import { TryoutPackage } from '../../types/cat';
 export const PAKET_4: TryoutPackage = {
   id: 'paket-4',
   shortCode: 'PKT4',
-  title: 'Paket 4: Aset Desa, BUMDesma & Analisis Lapangan',
+  title: 'Paket 4: TKA Kuantitatif, Aset Desa & BUMDesma',
   badge: 'Standar Resmi TPP',
   description:
-    'Latihan komprehensif seputar pengelolaan aset desa, transformasi BUMDesma LKD, evaluasi IDM/Indeks Desa, dan pemecahan masalah kompleks di lapangan.',
-  durationMinutes: 30,
+    'Kombinasi 15 soal TKA (TWK, Verbal, Numerik) dan 15 soal Teknis Desa (Aset Desa, Perubahan APBDes, BUMDesma LKD, dan Integritas TPP).',
+  durationMinutes: 35,
   theme: 'standard',
   questions: [
-    // --- REGULASI & PEMERINTAHAN DESA (1-5) ---
+    // --- 1. TWK (1-5) ---
     {
       id: 1,
-      category: 'regulasi',
-      categoryName: 'Regulasi & Pemerintahan Desa',
+      category: 'twk',
+      categoryName: 'Tes Wawasan Kebangsaan (TWK)',
+      subtopic: 'Amandemen UUD 1945',
+      question:
+        'Sejak era reformasi (1999–2002), UUD Negara Republik Indonesia Tahun 1945 telah mengalami perubahan (amandemen) sebanyak...',
+      options: [
+        { key: 'A', text: '2 kali' },
+        { key: 'B', text: '3 kali' },
+        { key: 'C', text: '4 kali' },
+        { key: 'D', text: '5 kali' },
+      ],
+      correctAnswer: 'C',
+      explanation:
+        'UUD 1945 mengalami 4 kali amandemen oleh MPR, yaitu pada tahun 1999, 2000, 2001, dan 2002.',
+    },
+    {
+      id: 2,
+      category: 'twk',
+      categoryName: 'Tes Wawasan Kebangsaan (TWK)',
+      subtopic: 'Pembukaan UUD 1945',
+      question:
+        'Tujuan nasional negara Indonesia ("melindungi segenap bangsa..., memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia") tercantum dalam Pembukaan UUD 1945 alinea ke-...',
+      options: [
+        { key: 'A', text: 'Alinea Pertama' },
+        { key: 'B', text: 'Alinea Kedua' },
+        { key: 'C', text: 'Alinea Ketiga' },
+        { key: 'D', text: 'Alinea Keempat' },
+      ],
+      correctAnswer: 'D',
+      explanation:
+        'Tujuan negara Indonesia dan rumusan dasar negara Pancasila tercantum pada Alinea Keempat Pembukaan UUD 1945.',
+    },
+    {
+      id: 3,
+      category: 'twk',
+      categoryName: 'Tes Wawasan Kebangsaan (TWK)',
+      subtopic: 'Prinsip Negara Hukum',
+      question:
+        'Pasal 1 ayat (3) UUD 1945 menegaskan bahwa "Negara Indonesia adalah negara hukum". Implikasi langsung prinsip ini dalam tata kelola desa adalah...',
+      options: [
+        { key: 'A', text: 'Kepala Desa bebas membuat keputusan tanpa mengacu peraturan' },
+        { key: 'B', text: 'Seluruh kebijakan, peraturan desa, dan penggunaan anggaran wajib berlandaskan hukum serta dapat dipertanggungjawabkan' },
+        { key: 'C', text: 'Hanya pemerintah pusat yang tunduk pada Undang-Undang' },
+        { key: 'D', text: 'Musyawarah Desa dapat membatalkan Undang-Undang nasional' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'Prinsip negara hukum (rechtsstaat) menuntut seluruh penyelenggara pemerintahan termasuk di tingkat desa tunduk pada asas legalitas dan regulasi yang berlaku.',
+    },
+    {
+      id: 4,
+      category: 'twk',
+      categoryName: 'Tes Wawasan Kebangsaan (TWK)',
+      subtopic: 'Pilar Persatuan',
+      question:
+        'Menghindari politik identitas, ujaran kebencian, dan sikap primordialisme sempit antar-dusun saat Pilkades merupakan wujud nyata pengamalan Pancasila...',
+      options: [
+        { key: 'A', text: 'Sila Pertama' },
+        { key: 'B', text: 'Sila Ketiga (Persatuan Indonesia)' },
+        { key: 'C', text: 'Sila Keempat' },
+        { key: 'D', text: 'Sila Kelima' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'Menjaga keutuhan dan persatuan di atas kepentingan golongan/kelompok sempit merupakan pengamalan Sila ke-3, Persatuan Indonesia.',
+    },
+    {
+      id: 5,
+      category: 'twk',
+      categoryName: 'Tes Wawasan Kebangsaan (TWK)',
+      subtopic: 'Hak Asasi Manusia',
+      question:
+        'Jaminan hak setiap warga negara atas pekerjaan dan penghidupan yang layak bagi kemanusiaan tercantum dalam UUD 1945...',
+      options: [
+        { key: 'A', text: 'Pasal 27 ayat (2)' },
+        { key: 'B', text: 'Pasal 29 ayat (1)' },
+        { key: 'C', text: 'Pasal 30 ayat (2)' },
+        { key: 'D', text: 'Pasal 35' },
+      ],
+      correctAnswer: 'A',
+      explanation:
+        'Pasal 27 ayat (2) UUD 1945 menyatakan: "Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan."',
+    },
+
+    // --- 2. TKA VERBAL & PENALARAN LOGIS (6-10) ---
+    {
+      id: 6,
+      category: 'tka_verbal',
+      categoryName: 'TKA Verbal & Penalaran Logis',
+      subtopic: 'Sinonim',
+      question: 'Sinonim (persamaan kata) dari kata "SWAKELOLA" adalah...',
+      options: [
+        { key: 'A', text: 'Dikelola pihak asing' },
+        { key: 'B', text: 'Dikelola dan dilaksanakan sendiri secara mandiri' },
+        { key: 'C', text: 'Diserahkan kepada kontraktor swasta' },
+        { key: 'D', text: 'Ditunda pelaksanaannya' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'Swakelola berarti perencanaan, pelaksanaan, dan pengawasan kegiatan yang dilakukan sendiri secara mandiri oleh instansi/desa/masyarakat.',
+    },
+    {
+      id: 7,
+      category: 'tka_verbal',
+      categoryName: 'TKA Verbal & Penalaran Logis',
+      subtopic: 'Antonim',
+      question: 'Antonim (lawan kata) dari kata "STAGNAN" adalah...',
+      options: [
+        { key: 'A', text: 'Macet' },
+        { key: 'B', text: 'Statis' },
+        { key: 'C', text: 'Progresif / Berkembang' },
+        { key: 'D', text: 'Tetap' },
+      ],
+      correctAnswer: 'C',
+      explanation:
+        'Stagnan berarti terhenti/tidak bergerak maju, sedangkan lawan katanya adalah progresif atau berkembang.',
+    },
+    {
+      id: 8,
+      category: 'tka_verbal',
+      categoryName: 'TKA Verbal & Penalaran Logis',
+      subtopic: 'Analogi Kata',
+      question: 'BENDAHARA : KAS = ARSIPARIS : ...',
+      options: [
+        { key: 'A', text: 'Dokumen' },
+        { key: 'B', text: 'Gedung' },
+        { key: 'C', text: 'Kendaraan' },
+        { key: 'D', text: 'Proyek' },
+      ],
+      correctAnswer: 'A',
+      explanation:
+        'Bendahara bertugas mengelola kas/keuangan, sedangkan arsiparis bertugas mengelola dokumen/arsip.',
+    },
+    {
+      id: 9,
+      category: 'tka_verbal',
+      categoryName: 'TKA Verbal & Penalaran Logis',
+      subtopic: 'Silogisme',
+      question:
+        'Semua BUMDes berbadan hukum dapat mengakses kredit perbankan.\nBUMDes Maju Bersama belum berbadan hukum.\nKesimpulan yang tepat adalah...',
+      options: [
+        { key: 'A', text: 'BUMDes Maju Bersama pasti sudah mendapat kredit perbankan' },
+        { key: 'B', text: 'BUMDes Maju Bersama tidak termasuk kelompok BUMDes berbadan hukum' },
+        { key: 'C', text: 'BUMDes Maju Bersama harus segera dibubarkan' },
+        { key: 'D', text: 'Semua BUMDes tidak bisa mengakses kredit perbankan' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'Dari premis yang tersedia, kita hanya dapat menyimpulkan secara sah bahwa BUMDes Maju Bersama belum termasuk kelompok BUMDes berbadan hukum (tidak boleh menyimpulkan hal ekstrem di luar premis).',
+    },
+    {
+      id: 10,
+      category: 'tka_verbal',
+      categoryName: 'TKA Verbal & Penalaran Logis',
+      subtopic: 'Penalaran Analitis',
+      question:
+        'Di suatu kecamatan terdapat 4 desa dengan jumlah penduduk berbeda: Desa K lebih padat dari Desa L. Desa M lebih padat dari Desa K. Desa N tidak lebih padat dari Desa L. Desa manakah yang penduduknya paling sedikit?',
+      options: [
+        { key: 'A', text: 'Desa K' },
+        { key: 'B', text: 'Desa L' },
+        { key: 'C', text: 'Desa M' },
+        { key: 'D', text: 'Desa N' },
+      ],
+      correctAnswer: 'D',
+      explanation:
+        'Urutan kepadatan: M > K > L ≥ N. Maka Desa N adalah desa dengan jumlah penduduk paling sedikit.',
+    },
+
+    // --- 3. TKA NUMERIK & KUANTITATIF (11-15) ---
+    {
+      id: 11,
+      category: 'tka_numerik',
+      categoryName: 'TKA Numerik & Kuantitatif',
+      subtopic: 'Deret Lompat',
+      question: 'Tentukan angka selanjutnya dari deret berikut: 5, 10, 8, 16, 14, 28, ...',
+      options: [
+        { key: 'A', text: '24' },
+        { key: 'B', text: '26' },
+        { key: 'C', text: '30' },
+        { key: 'D', text: '56' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'Pola bergantian ×2 lalu −2: 5×2=10, 10−2=8, 8×2=16, 16−2=14, 14×2=28, maka berikutnya 28−2 = 26.',
+    },
+    {
+      id: 12,
+      category: 'tka_numerik',
+      categoryName: 'TKA Numerik & Kuantitatif',
+      subtopic: 'Persentase Bagian',
+      question:
+        'Dari 160 peserta Musdes, 45% di antaranya adalah perempuan. Berapa orang jumlah peserta laki-laki yang hadir?',
+      options: [
+        { key: 'A', text: '72 orang' },
+        { key: 'B', text: '80 orang' },
+        { key: 'C', text: '88 orang' },
+        { key: 'D', text: '92 orang' },
+      ],
+      correctAnswer: 'C',
+      explanation:
+        'Persentase laki-laki = 100% − 45% = 55%. Jumlah laki-laki = 55% × 160 = 88 orang.',
+    },
+    {
+      id: 13,
+      category: 'tka_numerik',
+      categoryName: 'TKA Numerik & Kuantitatif',
+      subtopic: 'Hitung Cepat Pecahan',
+      question: 'Nilai dari 0,75 + 3/4 + 50% adalah...',
+      options: [
+        { key: 'A', text: '1,5' },
+        { key: 'B', text: '1,75' },
+        { key: 'C', text: '2,0' },
+        { key: 'D', text: '2,25' },
+      ],
+      correctAnswer: 'C',
+      explanation:
+        'Ubah ke desimal: 0,75 + 0,75 + 0,50 = 2,00.',
+    },
+    {
+      id: 14,
+      category: 'tka_numerik',
+      categoryName: 'TKA Numerik & Kuantitatif',
+      subtopic: 'Soal Cerita Bagi Hasil',
+      question:
+        'BUM Desa meraih laba bersih Rp60.000.000. Sesuai AD/ART, 35% disetorkan ke PADes, 40% untuk penambahan modal, dan sisanya untuk dana sosial/cadangan. Berapa nominal dana sosial/cadangan tersebut?',
+      options: [
+        { key: 'A', text: 'Rp12.000.000' },
+        { key: 'B', text: 'Rp15.000.000' },
+        { key: 'C', text: 'Rp18.000.000' },
+        { key: 'D', text: 'Rp21.000.000' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'Sisa persentase = 100% − (35% + 40%) = 25%. Nominal = 25% × Rp60.000.000 = Rp15.000.000.',
+    },
+    {
+      id: 15,
+      category: 'tka_numerik',
+      categoryName: 'TKA Numerik & Kuantitatif',
+      subtopic: 'Perbandingan Kuantitatif',
+      question: 'Jika P = 12² − 44 dan Q = 25 × 4, maka hubungan antara P dan Q adalah...',
+      options: [
+        { key: 'A', text: 'P > Q' },
+        { key: 'B', text: 'P < Q' },
+        { key: 'C', text: 'P = Q' },
+        { key: 'D', text: 'Hubungan P dan Q tidak dapat ditentukan' },
+      ],
+      correctAnswer: 'C',
+      explanation:
+        'P = 144 − 44 = 100. Q = 25 × 4 = 100. Jadi P = Q.',
+    },
+
+    // --- 4. REGULASI, PEMERINTAHAN & KEUANGAN DESA (16-20) ---
+    {
+      id: 16,
+      category: 'regulasi_keuangan',
+      categoryName: 'Regulasi, Pemerintahan & Keuangan Desa',
       subtopic: 'Pengelolaan Aset Desa',
       question:
         'Berdasarkan Permendagri Nomor 1 Tahun 2016 tentang Pengelolaan Aset Desa, aset desa berupa tanah kas desa tidak diperbolehkan untuk...',
       options: [
-        { key: 'A', text: 'Disewakan untuk meningkatkan Pendapatan Asli Desa sesuai Perdes' },
-        { key: 'B', text: 'Dijual atau dipindahtangankan secara bebas kepada pihak swasta untuk kepentingan komersial pribadi tanpa ketentuan peraturan perundang-undangan' },
+        { key: 'A', text: 'Disewakan untuk meningkatkan PADes sesuai Perdes' },
+        { key: 'B', text: 'Dijual atau dipindahtangankan secara bebas kepada pihak swasta untuk kepentingan komersial pribadi tanpa ketentuan perundang-undangan' },
         { key: 'C', text: 'Dikelola melalui kerja sama pemanfaatan dengan BUM Desa' },
         { key: 'D', text: 'Digunakan untuk pembangunan fasilitas umum desa' },
       ],
       correctAnswer: 'B',
       explanation:
-        'Aset desa berupa tanah desa pada prinsipnya dilarang dilepaskan hak kepemilikannya kecuali untuk kepentingan umum sesuai ketentuan perundang-undangan dan melalui izin tertulis Gubernur/Bupati.',
+        'Tanah desa pada prinsipnya dilarang dilepaskan hak kepemilikannya kecuali untuk kepentingan umum sesuai peraturan perundang-undangan dengan izin tertulis Gubernur/Bupati.',
     },
     {
-      id: 2,
-      category: 'regulasi',
-      categoryName: 'Regulasi & Pemerintahan Desa',
-      subtopic: 'Desa Adat',
-      question:
-        'Dalam UU Desa, negara mengakui dua jenis desa di Indonesia, yaitu...',
-      options: [
-        { key: 'A', text: 'Desa Kota dan Desa Pesisir' },
-        { key: 'B', text: 'Desa dan Desa Adat' },
-        { key: 'C', text: 'Desa Swadaya dan Kelurahan' },
-        { key: 'D', text: 'Desa Otonom dan Desa Administratif' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'UU No. 6 Tahun 2014 jo. UU No. 3 Tahun 2024 mengakui keberadaan Desa dan Desa Adat sebagai kesatuan masyarakat hukum yang memiliki batas wilayah dan berwenang mengatur urusan pemerintahan serta kepentingan masyarakat setempat.',
-    },
-    {
-      id: 3,
-      category: 'regulasi',
-      categoryName: 'Regulasi & Pemerintahan Desa',
-      subtopic: 'Hak Masyarakat Desa',
-      question:
-        'Menurut Pasal 68 UU Desa, berikut ini merupakan hak masyarakat Desa, KECUALI...',
-      options: [
-        { key: 'A', text: 'Meminta dan mendapatkan informasi dari Pemerintah Desa serta mengawasi kegiatan penyelenggaraan Pemerintahan Desa' },
-        { key: 'B', text: 'Memperoleh pelayanan yang sama dan adil' },
-        { key: 'C', text: 'Menyampaikan aspirasi, saran, dan pendapat lisan atau tertulis secara bertanggung jawab' },
-        { key: 'D', text: 'Mencairkan langsung Dana Desa dari rekening kas desa tanpa melalui mekanisme APBDes' },
-      ],
-      correctAnswer: 'D',
-      explanation:
-        'Masyarakat berhak atas informasi, pelayanan adil, partisipasi, dan pengawasan, namun pencairan anggaran desa hanya dapat dilakukan secara sah melalui mekanisme APBDes oleh Pemerintah Desa.',
-    },
-    {
-      id: 4,
-      category: 'regulasi',
-      categoryName: 'Regulasi & Pemerintahan Desa',
-      subtopic: 'Pembentukan Desa Baru',
-      question:
-        'Pembentukan Desa baru hasil pemekaran dari desa induk wajib melalui status Desa Persiapan selama jangka waktu paling sedikit 1 tahun dan paling lama...',
-      options: [
-        { key: 'A', text: '2 tahun' },
-        { key: 'B', text: '3 tahun' },
-        { key: 'C', text: '5 tahun' },
-        { key: 'D', text: '6 tahun' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'Sesuai UU Desa Pasal 14, Desa Persiapan merupakan bagian dari wilayah desa induk yang dapat ditingkatkan statusnya menjadi Desa dalam jangka waktu 1 sampai 3 tahun berdasarkan hasil evaluasi.',
-    },
-    {
-      id: 5,
-      category: 'regulasi',
-      categoryName: 'Regulasi & Pemerintahan Desa',
-      subtopic: 'Kewajiban Kepala Desa',
-      question:
-        'Kepala Desa wajib menjalin koordinasi dengan seluruh pemangku kepentingan di desa dan dilarang keras melakukan hal berikut, yaitu...',
-      options: [
-        { key: 'A', text: 'Membina ketenteraman dan ketertiban masyarakat desa' },
-        { key: 'B', text: 'Menjadi pengurus partai politik atau merugikan kepentingan umum' },
-        { key: 'C', text: 'Melaksanakan prinsip tata pemerintahan desa yang akuntabel' },
-        { key: 'D', text: 'Mengembangkan kehidupan demokrasi dan berkeadilan gender' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'Pasal 29 UU Desa secara tegas melarang Kepala Desa menjadi pengurus partai politik, merugikan kepentingan umum, menyalahgunakan wewenang, serta melakukan KKN.',
-    },
-
-    // --- PERENCANAAN & KEUANGAN DESA (6-10) ---
-    {
-      id: 6,
-      category: 'keuangan',
-      categoryName: 'Perencanaan & Keuangan Desa',
-      subtopic: 'Musyawarah Perencanaan Pembangunan Desa',
-      question:
-        'Forum musyawarah antara BPD, Pemerintah Desa, dan unsur masyarakat yang diselenggarakan oleh Pemerintah Desa untuk menetapkan prioritas, program, kegiatan, dan kebutuhan pembangunan desa yang didanai APBDes disebut...',
-      options: [
-        { key: 'A', text: 'Musyawarah Perencanaan Pembangunan Desa (Musrenbangdes)' },
-        { key: 'B', text: 'Rapat Koordinasi Kecamatan' },
-        { key: 'C', text: 'Rapat Umum Pemegang Saham' },
-        { key: 'D', text: 'Sidang Paripurna Kabupaten' },
-      ],
-      correctAnswer: 'A',
-      explanation:
-        'Musrenbangdes diselenggarakan oleh Pemerintah Desa untuk membahas dan menyepakati rancangan RPJMDes atau RKPDes yang sebelumnya telah digali melalui Musdes perencanaan.',
-    },
-    {
-      id: 7,
-      category: 'keuangan',
-      categoryName: 'Perencanaan & Keuangan Desa',
+      id: 17,
+      category: 'regulasi_keuangan',
+      categoryName: 'Regulasi, Pemerintahan & Keuangan Desa',
       subtopic: 'Perubahan APBDes',
       question:
         'Dalam satu tahun anggaran, berapa kali Pemerintah Desa dapat melakukan Perubahan APBDes pada kondisi normal (di luar kejadian luar biasa/bencana)?',
@@ -130,12 +298,12 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'Sesuai Permendagri No. 20 Tahun 2018 Pasal 40, Perubahan APBDes hanya dapat dilakukan 1 kali dalam 1 tahun anggaran, kecuali dalam keadaan luar biasa (force majeure/bencana/kebijakan mendesak pemerintah).',
+        'Sesuai Permendagri No. 20 Tahun 2018 Pasal 40, Perubahan APBDes hanya dapat dilakukan 1 kali dalam 1 tahun anggaran kecuali dalam keadaan luar biasa.',
     },
     {
-      id: 8,
-      category: 'keuangan',
-      categoryName: 'Perencanaan & Keuangan Desa',
+      id: 18,
+      category: 'regulasi_keuangan',
+      categoryName: 'Regulasi, Pemerintahan & Keuangan Desa',
       subtopic: 'Kewajiban Perpajakan Desa',
       question:
         'Dalam penatausahaan keuangan desa, siapakah yang bertugas melakukan pemotongan dan penyetoran pajak (PPN/PPh) atas transaksi belanja desa ke kas negara?',
@@ -147,12 +315,12 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'Kaur Keuangan memiliki kewajiban memungut/memotong pajak (PPN/PPh) sesuai ketentuan perpajakan atas pengeluaran belanja desa dan menyetorkannya ke kas negara.',
+        'Kaur Keuangan berkewajiban memungut/memotong pajak (PPN/PPh) atas pengeluaran belanja desa dan menyetorkannya ke kas negara.',
     },
     {
-      id: 9,
-      category: 'keuangan',
-      categoryName: 'Perencanaan & Keuangan Desa',
+      id: 19,
+      category: 'regulasi_keuangan',
+      categoryName: 'Regulasi, Pemerintahan & Keuangan Desa',
       subtopic: 'Laporan Realisasi APBDes',
       question:
         'Laporan pelaksanaan APBDes semester pertama wajib disampaikan Kepala Desa kepada Bupati/Wali Kota melalui Camat paling lambat pada...',
@@ -164,118 +332,31 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'A',
       explanation:
-        'Berdasarkan Permendagri No. 20 Tahun 2018 Pasal 68, Kepala Desa menyampaikan laporan pelaksanaan APBDes semester pertama kepada Bupati/Wali Kota melalui Camat paling lambat minggu kedua bulan Juli tahun berjalan.',
+        'Berdasarkan Permendagri No. 20 Tahun 2018 Pasal 68, laporan semester pertama disampaikan paling lambat minggu kedua bulan Juli tahun berjalan.',
     },
     {
-      id: 10,
-      category: 'keuangan',
-      categoryName: 'Perencanaan & Keuangan Desa',
-      subtopic: 'Pendapatan Asli Desa',
+      id: 20,
+      category: 'regulasi_keuangan',
+      categoryName: 'Regulasi, Pemerintahan & Keuangan Desa',
+      subtopic: 'Desa Persiapan',
       question:
-        'Manakah di bawah ini yang termasuk dalam kelompok Pendapatan Asli Desa (PADes)?',
+        'Pembentukan Desa baru hasil pemekaran dari desa induk wajib melalui status Desa Persiapan selama jangka waktu paling sedikit 1 tahun dan paling lama...',
       options: [
-        { key: 'A', text: 'Dana Desa dari APBN' },
-        { key: 'B', text: 'Alokasi Dana Desa (ADD) dari APBD Kabupaten' },
-        { key: 'C', text: 'Hasil usaha BUMDes, hasil pengelolaan tanah kas desa, swadaya, partisipasi, dan gotong royong' },
-        { key: 'D', text: 'Bagi hasil pajak daerah dan retribusi daerah kabupaten' },
+        { key: 'A', text: '2 tahun' },
+        { key: 'B', text: '3 tahun' },
+        { key: 'C', text: '5 tahun' },
+        { key: 'D', text: '6 tahun' },
       ],
-      correctAnswer: 'C',
+      correctAnswer: 'B',
       explanation:
-        'PADes terdiri dari hasil usaha (seperti bagi hasil BUMDes), hasil aset (tanah kas desa/pasar desa), swadaya/partisipasi/gotong royong, dan lain-lain PADes yang sah.',
+        'Pasal 14 UU Desa menetapkan masa Desa Persiapan adalah 1 sampai 3 tahun sebelum dievaluasi menjadi Desa definitif.',
     },
 
-    // --- PRIORITAS DANA DESA, SDGS & PEMBERDAYAAN (11-15) ---
+    // --- 5. DANA DESA, SDGS, BUMDES & PEMBERDAYAAN (21-25) ---
     {
-      id: 11,
-      category: 'prioritas',
-      categoryName: 'Prioritas Dana Desa, SDGs & Pemberdayaan',
-      subtopic: 'Pemutakhiran Data IDM',
-      question:
-        'Mengapa pemutakhiran data Indeks Desa Membangun (IDM) / Indeks Desa sangat penting dilakukan secara akurat setiap tahun?',
-      options: [
-        { key: 'A', text: 'Hanya sebagai syarat formalitas agar desa mendapat piala lomba desa' },
-        { key: 'B', text: 'Menjadi dasar penetapan status kemandirian desa, rekomendasi kebijakan/program pembangunan berbasis data, serta pertimbangan alokasi afirmasi/kinerja Dana Desa' },
-        { key: 'C', text: 'Untuk menentukan besaran gaji Pendamping Desa secara langsung' },
-        { key: 'D', text: 'Untuk menghapus kewajiban desa menyusun RKPDes' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'Data IDM/Indeks Desa yang akurat memetakan celah pembangunan (sosial, ekonomi, ekologi), menjadi bahan intervensi RKPDes, dan berpengaruh pada kebijakan alokasi kinerja/afirmasi Dana Desa.',
-    },
-    {
-      id: 12,
-      category: 'prioritas',
-      categoryName: 'Prioritas Dana Desa, SDGs & Pemberdayaan',
-      subtopic: 'Ketahanan Pangan Hewani & Nabati',
-      question:
-        'Contoh kegiatan ketahanan pangan dan hewani yang tepat dan berkelanjutan menggunakan Dana Desa adalah...',
-      options: [
-        { key: 'A', text: 'Membagikan beras instan sekali habis kepada seluruh perangkat desa' },
-        { key: 'B', text: 'Pembangunan jalan usaha tani, lumbung pangan desa, pengadaan bibit unggul/ternak dikelola kelompok tani atau BUMDes, serta irigasi pertanian' },
-        { key: 'C', text: 'Mengadakan pesta makan bersama di balai desa setiap bulan' },
-        { key: 'D', text: 'Membeli kulkas pribadi untuk rumah Kepala Dusun' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'Program ketahanan pangan dan hewani diarahkan pada penguatan produksi, infrastruktur pendukung (jalan usaha tani, irigasi, lumbung pangan), serta budidaya berkelanjutan berbasis potensi lokal.',
-    },
-    {
-      id: 13,
-      category: 'prioritas',
-      categoryName: 'Prioritas Dana Desa, SDGs & Pemberdayaan',
-      subtopic: 'SDGs Desa Tujuan 5',
-      question:
-        'Pelatihan kewirausahaan bagi perempuan kepala keluarga (PEKKA) dan peningkatan keterwakilan perempuan di BPD serta tim penyusun RKPDes secara langsung mendukung SDGs Desa nomor...',
-      options: [
-        { key: 'A', text: 'Tujuan 3 (Desa Sehat dan Sejahtera)' },
-        { key: 'B', text: 'Tujuan 5 (Keterlibatan Perempuan Desa)' },
-        { key: 'C', text: 'Tujuan 10 (Desa Tanpa Kesenjangan Wilayah)' },
-        { key: 'D', text: 'Tujuan 15 (Desa Peduli Lingkungan Darat)' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'SDGs Desa Tujuan ke-5 adalah "Keterlibatan Perempuan Desa", yang mendorong kesetaraan akses ekonomi, partisipasi pengambilan keputusan, serta perlindungan perempuan di desa.',
-    },
-    {
-      id: 14,
-      category: 'prioritas',
-      categoryName: 'Prioritas Dana Desa, SDGs & Pemberdayaan',
-      subtopic: 'Desa Cerdas (Smart Village)',
-      question:
-        'Pemanfaatan ruang komunitas digital desa, literasi internet sehat, dan layanan administrasi desa berbasis daring termasuk dalam penguatan...',
-      options: [
-        { key: 'A', text: 'Desa Cerdas (Smart Village) dan Transformasi Digital Desa' },
-        { key: 'B', text: 'Penghapusan lembaga adat desa' },
-        { key: 'C', text: 'Privatisasi aset desa' },
-        { key: 'D', text: 'Sentralisasi layanan ke ibu kota provinsi' },
-      ],
-      correctAnswer: 'A',
-      explanation:
-        'Program Desa Cerdas (Smart Village) Kemendesa PDT mendorong transformasi digital untuk pelayanan publik, literasi digital warga, pemasaran produk lokal, dan tata kelola berbasis data.',
-    },
-    {
-      id: 15,
-      category: 'prioritas',
-      categoryName: 'Prioritas Dana Desa, SDGs & Pemberdayaan',
-      subtopic: 'Rembuk Stunting Desa',
-      question:
-        'Kapan sebaiknya Rembuk Stunting Desa dilaksanakan agar usulan kegiatannya dapat terakomodasi dalam RKPDes tahun berikutnya?',
-      options: [
-        { key: 'A', text: 'Setelah APBDes ditetapkan pada bulan Januari' },
-        { key: 'B', text: 'Sebelum atau sejalan dengan tahapan Musdes penyusunan RKPDes (sekitar bulan Juni–Juli)' },
-        { key: 'C', text: 'Pada minggu terakhir bulan Desember' },
-        { key: 'D', text: 'Hanya dilaksanakan 5 tahun sekali' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'Rembuk Stunting Desa dilaksanakan sebelum penyusunan RKPDes agar rekomendasi intervensi spesifik dan sensitif dari KPM, bidan desa, dan kader posyandu masuk ke dalam dokumen RKPDes dan APBDes.',
-    },
-
-    // --- EKONOMI DESA & BUMDES (16-20) ---
-    {
-      id: 16,
-      category: 'bumdes',
-      categoryName: 'Ekonomi Desa & BUMDes/BUMDesma',
+      id: 21,
+      category: 'pemberdayaan_bumdes',
+      categoryName: 'Dana Desa, SDGs, BUMDes & Pemberdayaan',
       subtopic: 'BUMDesma LKD',
       question:
         'Apa kepanjangan dari singkatan LKD pada entitas "BUMDesma LKD" hasil transformasi UPK eks-PNPM Mandiri Perdesaan?',
@@ -287,12 +368,12 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'Dalam konteks transformasi Dana Bergulir Masyarakat eks-PNPM MPd, BUMDesma LKD berarti BUM Desa Bersama Lembaga Keuangan Desa.',
+        'BUMDesma LKD adalah BUM Desa Bersama Lembaga Keuangan Desa yang mengelola dana bergulir masyarakat eks-PNPM MPd.',
     },
     {
-      id: 17,
-      category: 'bumdes',
-      categoryName: 'Ekonomi Desa & BUMDes/BUMDesma',
+      id: 22,
+      category: 'pemberdayaan_bumdes',
+      categoryName: 'Dana Desa, SDGs, BUMDes & Pemberdayaan',
       subtopic: 'Aset & Kepemilikan BUMDes',
       question:
         'Apabila BUM Desa sudah berstatus Badan Hukum, bagaimana kedudukan kekayaan/aset BUM Desa terhadap kekayaan Pemerintah Desa?',
@@ -304,29 +385,46 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'Penyertaan modal Desa pada BUM Desa merupakan kekayaan Desa yang dipisahkan, sehingga pembukuan, neraca, dan laporan rugi-laba BUM Desa dikelola secara profesional terpisah dari kas operasional Pemdes.',
+        'Penyertaan modal Desa pada BUM Desa merupakan kekayaan Desa yang dipisahkan pengelolaannya secara profesional.',
     },
     {
-      id: 18,
-      category: 'bumdes',
-      categoryName: 'Ekonomi Desa & BUMDes/BUMDesma',
-      subtopic: 'Peran Penasihat BUMDes',
+      id: 23,
+      category: 'pemberdayaan_bumdes',
+      categoryName: 'Dana Desa, SDGs, BUMDes & Pemberdayaan',
+      subtopic: 'Rembuk Stunting Desa',
       question:
-        'Manakah yang termasuk wewenang Penasihat (Kepala Desa) dalam tata kelola BUM Desa?',
+        'Kapan sebaiknya Rembuk Stunting Desa dilaksanakan agar usulan kegiatannya dapat terakomodasi dalam RKPDes tahun berikutnya?',
       options: [
-        { key: 'A', text: 'Mengambil uang kas BUM Desa sewaktu-waktu tanpa prosedur' },
-        { key: 'B', text: 'Memberikan nasihat kepada Pelaksana Operasional, meminta penjelasan atas pengelolaan usaha, dan melindungi usaha BUM Desa dari hal yang merugikan' },
-        { key: 'C', text: 'Menandatangani seluruh kuitansi belanja harian menggantikan Direktur' },
-        { key: 'D', text: 'Membubarkan BUM Desa secara sepihak tanpa Musyawarah Desa' },
+        { key: 'A', text: 'Setelah APBDes ditetapkan pada bulan Januari' },
+        { key: 'B', text: 'Sebelum atau sejalan dengan tahapan Musdes penyusunan RKPDes (sekitar bulan Juni–Juli)' },
+        { key: 'C', text: 'Pada minggu terakhir bulan Desember' },
+        { key: 'D', text: 'Hanya dilaksanakan 5 tahun sekali' },
       ],
       correctAnswer: 'B',
       explanation:
-        'Penasihat bertugas memberi nasihat, meminta penjelasan/laporan, serta menjaga agar BUM Desa berjalan sesuai AD/ART dan keputusan Musdes, tanpa mencampuri teknis transaksi harian secara sepihak.',
+        'Rembuk Stunting Desa digelar sebelum penyusunan RKPDes agar intervensi stunting masuk ke dokumen RKPDes dan APBDes.',
     },
     {
-      id: 19,
-      category: 'bumdes',
-      categoryName: 'Ekonomi Desa & BUMDes/BUMDesma',
+      id: 24,
+      category: 'pemberdayaan_bumdes',
+      categoryName: 'Dana Desa, SDGs, BUMDes & Pemberdayaan',
+      subtopic: 'SDGs Desa Tujuan 5',
+      question:
+        'Pelatihan kewirausahaan bagi perempuan kepala keluarga (PEKKA) dan peningkatan keterwakilan perempuan di BPD serta tim penyusun RKPDes mendukung SDGs Desa nomor...',
+      options: [
+        { key: 'A', text: 'Tujuan 3 (Desa Sehat dan Sejahtera)' },
+        { key: 'B', text: 'Tujuan 5 (Keterlibatan Perempuan Desa)' },
+        { key: 'C', text: 'Tujuan 10 (Desa Tanpa Kesenjangan Wilayah)' },
+        { key: 'D', text: 'Tujuan 15 (Desa Peduli Lingkungan Darat)' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'SDGs Desa Tujuan ke-5 adalah "Keterlibatan Perempuan Desa".',
+    },
+    {
+      id: 25,
+      category: 'pemberdayaan_bumdes',
+      categoryName: 'Dana Desa, SDGs, BUMDes & Pemberdayaan',
       subtopic: 'Desa Wisata & BUMDes',
       question:
         'Dalam pengembangan Desa Wisata yang dikelola BUM Desa, strategi kolaborasi paling efektif agar ekonomi masyarakat ikut tumbuh adalah...',
@@ -338,34 +436,17 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'Desa wisata berbasis masyarakat (community-based tourism) melibatkan Pokdarwis, homestay warga, dan UMKM lokal sehingga multiplier effect ekonomi dirasakan langsung oleh masyarakat desa.',
-    },
-    {
-      id: 20,
-      category: 'bumdes',
-      categoryName: 'Ekonomi Desa & BUMDes/BUMDesma',
-      subtopic: 'Pembubaran / Penghentian BUMDes',
-      question:
-        'Penghentian kegiatan usaha BUM Desa karena kerugian terus-menerus atau pailit hanya dapat diputuskan melalui...',
-      options: [
-        { key: 'A', text: 'Keputusan sepihak Direktur BUM Desa' },
-        { key: 'B', text: 'Musyawarah Desa (atau Musyawarah Antar Desa untuk BUMDesma) berdasarkan hasil audit' },
-        { key: 'C', text: 'Surat pernyataan Pendamping Desa' },
-        { key: 'D', text: 'Pengumuman di grup pesan singkat warga' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'Sesuai PP 11/2021, penghentian kegiatan usaha atau restrukturisasi BUM Desa akibat kerugian/pailit wajib melalui pemeriksaan/audit dan diputuskan oleh organ tertinggi, yakni Musdes/MAD.',
+        'Community-based tourism melibatkan Pokdarwis, UMKM, dan homestay warga sehingga manfaat ekonomi dirasakan merata oleh warga desa.',
     },
 
-    // --- TUPOKSI, KODE ETIK & STUDI KASUS TPP (21-25) ---
+    // --- 6. TUPOKSI, KODE ETIK & STUDI KASUS TPP (26-30) ---
     {
-      id: 21,
-      category: 'tupoksi',
+      id: 26,
+      category: 'tupoksi_etika',
       categoryName: 'Tupoksi, Kode Etik & Studi Kasus TPP',
       subtopic: 'Pendampingan KPMD',
       question:
-        'Kader Pemberdayaan Masyarakat Desa (KPMD) merupakan mitra kerja penting bagi Pendamping Lokal Desa (PLD). Siapakah KPMD itu?',
+        'Kader Pemberdayaan Masyarakat Desa (KPMD) merupakan mitra kerja penting bagi PLD. Siapakah KPMD itu?',
       options: [
         { key: 'A', text: 'Pegawai kontrak Kementerian Desa yang digaji APBN' },
         { key: 'B', text: 'Warga desa yang dipilih melalui Musdes untuk membantu menumbuhkan dan mengembangkan gerakan swadaya serta partisipasi masyarakat desa' },
@@ -374,15 +455,32 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'KPMD adalah kader lokal dari masyarakat desa sendiri yang menjadi penggerak partisipasi warga dan mitra strategis PLD dalam memfasilitasi pembangunan desa.',
+        'KPMD adalah kader lokal dari masyarakat desa sendiri yang menjadi penggerak partisipasi warga dan mitra strategis PLD.',
     },
     {
-      id: 22,
-      category: 'tupoksi',
+      id: 27,
+      category: 'tupoksi_etika',
+      categoryName: 'Tupoksi, Kode Etik & Studi Kasus TPP',
+      subtopic: 'Integritas Data',
+      question:
+        'Seorang oknum perangkat desa meminta Anda "menaikkan" skor beberapa indikator IDM secara fiktif agar desa segera berstatus Desa Mandiri. Sikap profesional Anda sebagai TPP adalah...',
+      options: [
+        { key: 'A', text: 'Menyetujui agar desa cepat mendapat penghargaan' },
+        { key: 'B', text: 'Menolak dengan tegas dan menjelaskan bahwa manipulasi data melanggar integritas serta merugikan perencanaan pembangunan desa berbasis data faktual' },
+        { key: 'C', text: 'Menyerahkan akun pendamping Anda kepada perangkat desa agar mereka mengisi sendiri' },
+        { key: 'D', text: 'Menyetujui sebagian indikator saja agar tidak terlalu mencolok' },
+      ],
+      correctAnswer: 'B',
+      explanation:
+        'Integritas dan validitas data adalah prinsip mutlak TPP; manipulasi data IDM/SDGs menyesatkan kebijakan dan melanggar kode etik.',
+    },
+    {
+      id: 28,
+      category: 'tupoksi_etika',
       categoryName: 'Tupoksi, Kode Etik & Studi Kasus TPP',
       subtopic: 'Manajemen Waktu & Wilayah',
       question:
-        'Sebagai PLD yang mendampingi 3 desa dengan jarak tempuh berjauhan, salah satu desa selalu lambat menyerahkan data IDM dan RKPDes. Strategi pendampingan paling efektif adalah...',
+        'Sebagai PLD yang mendampingi 3 desa, salah satu desa selalu lambat menyerahkan data IDM dan RKPDes. Strategi pendampingan paling efektif adalah...',
       options: [
         { key: 'A', text: 'Mengabaikan desa yang lambat dan fokus hanya pada 2 desa yang aktif' },
         { key: 'B', text: 'Menyusun jadwal kunjungan prioritas, mengidentifikasi akar kendala (misal kapasitas operator), dan melakukan pendampingan intensif bersama PD/Sekdes setempat' },
@@ -391,45 +489,28 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'TPP wajib mendampingi seluruh desa binaan secara adil dengan pendekatan pemecahan masalah (problem solving), pemetaan kendala kapasitas, dan pendampingan intensif yang terukur.',
+        'TPP wajib mendampingi seluruh desa binaan secara adil dengan pendekatan problem solving dan pendampingan intensif yang terukur.',
     },
     {
-      id: 23,
-      category: 'tupoksi',
-      categoryName: 'Tupoksi, Kode Etik & Studi Kasus TPP',
-      subtopic: 'Integritas Data',
-      question:
-        'Seorang oknum perangkat desa meminta Anda "menaikkan" skor beberapa indikator IDM secara fiktif agar desa segera berstatus Desa Mandiri. Sikap profesional Anda sebagai TPP adalah...',
-      options: [
-        { key: 'A', text: 'Menyetujui agar desa cepat mendapat penghargaan' },
-        { key: 'B', text: 'Menolak dengan tegas dan menjelaskan bahwa manipulasi data melanggar integritas serta merugikan desa sendiri dalam perencanaan pembangunan berbasis data faktual' },
-        { key: 'C', text: 'Menyerahkan akun pendamping Anda kepada perangkat desa agar mereka mengisi sendiri' },
-        { key: 'D', text: 'Menyetujui sebagian indikator saja agar tidak terlalu mencolok' },
-      ],
-      correctAnswer: 'B',
-      explanation:
-        'Integritas dan validitas data adalah prinsip mutlak TPP. Manipulasi data IDM/SDGs akan menyesatkan intervensi kebijakan dan melanggar kode etik profesi.',
-    },
-    {
-      id: 24,
-      category: 'tupoksi',
+      id: 29,
+      category: 'tupoksi_etika',
       categoryName: 'Tupoksi, Kode Etik & Studi Kasus TPP',
       subtopic: 'Sikap Inklusif di Lapangan',
       question:
-        'Saat memfasilitasi penggalian gagasan di dusun terpencil, sekelompok warga lanjut usia dan penyandang disabilitas terlihat pasif dan enggan berbicara. Apa yang sebaiknya dilakukan pendamping?',
+        'Saat memfasilitasi penggalian gagasan di dusun terpencil, kelompok lansia dan penyandang disabilitas terlihat pasif dan enggan berbicara. Apa yang sebaiknya dilakukan pendamping?',
       options: [
         { key: 'A', text: 'Menganggap mereka setuju dengan usulan tokoh yang paling vokal' },
-        { key: 'B', text: 'Menciptakan suasana ramah, membuka sesi khusus atau menggunakan metode fasilitasi sederhana (seperti diskusi kelompok kecil/kartu gagasan) agar aspirasi mereka terdengar' },
+        { key: 'B', text: 'Menciptakan suasana ramah, membuka sesi khusus atau diskusi kelompok kecil agar aspirasi mereka terdengar dan tercatat' },
         { key: 'C', text: 'Meminta mereka pulang lebih awal agar rapat cepat selesai' },
         { key: 'D', text: 'Mencatat usulan sendiri atas nama mereka tanpa konfirmasi' },
       ],
       correctAnswer: 'B',
       explanation:
-        'Fasilitator pemberdayaan harus peka terhadap relasi kuasa di forum dan menggunakan teknik fasilitasi partisipatif (PRA/diskusi kelompok kecil) agar kelompok rentan dapat menyuarakan kebutuhannya.',
+        'Fasilitator pemberdayaan menggunakan metode partisipatif yang ramah agar kelompok rentan dapat menyuarakan kebutuhannya.',
     },
     {
-      id: 25,
-      category: 'tupoksi',
+      id: 30,
+      category: 'tupoksi_etika',
       categoryName: 'Tupoksi, Kode Etik & Studi Kasus TPP',
       subtopic: 'Evaluasi Kinerja TPP',
       question:
@@ -442,7 +523,7 @@ export const PAKET_4: TryoutPackage = {
       ],
       correctAnswer: 'B',
       explanation:
-        'Kontrak TPP bersifat tahunan dan perpanjangannya dievaluasi melalui Evaluasi Kinerja (Evkin) objektif oleh BPSDM PMPD Kemendesa PDT berdasarkan kinerja lapangan, DRP, dan kepatuhan kode etik.',
+        'Perpanjangan kontrak TPP ditentukan melalui Evaluasi Kinerja (Evkin) objektif oleh BPSDM PMPD Kemendesa PDT.',
     },
   ],
 };
