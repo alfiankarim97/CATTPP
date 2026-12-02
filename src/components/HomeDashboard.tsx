@@ -315,10 +315,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   </div>
                   <div>
                     <div className="font-extrabold text-xs sm:text-sm text-slate-900">
-                      Materi Dasar
+                      Materi & Cheatsheet
                     </div>
                     <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
-                      3 Klaster Resmi
+                      Hafalan Cepat
                     </div>
                   </div>
                 </button>
