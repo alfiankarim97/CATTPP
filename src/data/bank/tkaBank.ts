@@ -145,7 +145,7 @@ const ANTONIM_ITEMS: [string, string, [string, string, string, string], string][
 const ANALOGI_ITEMS: [string, string, [string, string, string, string], string][] = [
   ['DESA : KEPALA DESA = KECAMATAN : ...', 'Camat', ['Bupati', 'Lurah', 'Gubernur', 'Sekretaris'], 'Wilayah administrasi : pemimpinnya. Desa dipimpin Kepala Desa, Kecamatan dipimpin Camat.'],
   ['BPD : PENGAWASAN = PEMERINTAH DESA : ...', 'Pelaksanaan', ['Pemilihan', 'Pembubaran', 'Penilaian', 'Peradilan'], 'BPD menjalankan fungsi pengawasan, Pemerintah Desa menjalankan fungsi pelaksanaan.'],
-  ['RPJMDES : 6 TAHUN = RKPDES : ...', '1 Tahun', ['1 Bulan', '3 Tahun', '5 Tahun', '8 Tahun'], 'RPJMDes jangka 6 tahun, RKPDes jangka 1 tahun.'],
+  ['RPJMDES : 8 TAHUN = RKPDES : ...', '1 Tahun', ['1 Bulan', '3 Tahun', '5 Tahun', '10 Tahun'], 'RPJMDes jangka 8 tahun (UU No. 3/2024), RKPDes jangka 1 tahun.'],
   ['BENDAHARA : KAS = ARSIPARIS : ...', 'Dokumen', ['Gedung', 'Kendaraan', 'Proyek', 'Jembatan'], 'Bendahara mengelola kas, arsiparis mengelola dokumen.'],
   ['STUNTING : GIZI = KEMISKINAN EKSTREM : ...', 'Pendapatan / Kesejahteraan', ['Olahraga', 'Pariwisata', 'Transportasi', 'Kesenian'], 'Stunting erat dengan kekurangan gizi, kemiskinan ekstrem erat dengan rendahnya pendapatan.'],
   ['DOKTER : STETOSKOP = PENULIS : ...', 'Pena / Komputer', ['Kamar', 'Obat', 'Panggung', 'Cangkul'], 'Profesi dan alat kerjanya: Dokter memakai stetoskop, penulis memakai pena/komputer.'],
@@ -304,7 +304,7 @@ function generateNumericBank(): Question[] {
     ['15, 20, 17, 22, 19, 24, ...', '21', ['18', '20', '22', '26'], 'Pola +5 lalu −3 bergantian: 24 − 3 = 21.'],
     ['6, 11, 21, 36, 56, ...', '81', ['71', '76', '80', '86'], 'Selisih +5, +10, +15, +20, +25 → 56 + 25 = 81.'],
     ['125, 100, 80, 65, 55, ...', '50', ['40', '45', '48', '52'], 'Pola −25, −20, −15, −10, −5 → 55 − 5 = 50.'],
-    ['3, 9, 27, 81, ...', '243', ['162', '216', '240', '270'], 'Deret geometri ×3: 81 × 3 = 243.'],
+    ['5, 11, 23, 47, ...', '95', ['71', '83', '91', '99'], 'Pola ×2 + 1: 47 × 2 + 1 = 95.'],
     ['13, 17, 25, 37, 53, ...', '73', ['67', '69', '71', '75'], 'Selisih kelipatan 4: +4, +8, +12, +16, +20 → 53 + 20 = 73.'],
     ['8, 12, 10, 14, 12, 16, ...', '14', ['10', '12', '15', '18'], 'Pola +4 lalu −2 bergantian: 16 − 2 = 14.'],
     ['256, 128, 64, 32, ...', '16', ['8', '12', '14', '24'], 'Rasio ÷2: 32 ÷ 2 = 16.'],
@@ -325,109 +325,78 @@ function generateNumericBank(): Question[] {
     );
   });
 
-  // B. 30 Persentase & Anggaran Desa (3 per package)
-  const pctConfigs = [
-    { pagu: 900, p1: 20, p2: 3, label: 'selisih anggaran ketahanan pangan (20%) dan operasional Pemdes (3%)' },
-    { pagu: 800, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 1000, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 850, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 1200, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 600, p1: 25, p2: 0, label: 'alokasi 25% untuk infrastruktur prioritas' },
-    { pagu: 750, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 1100, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 950, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 1400, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 700, p1: 20, p2: 3, label: 'selisih alokasi ketahanan pangan (20%) dan operasional (3%)' },
-    { pagu: 1500, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 500, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 1250, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 1000, p1: 20, p2: 3, label: 'selisih alokasi ketahanan pangan (20%) dan operasional (3%)' },
-    // Packages 6-10 (15 more)
-    { pagu: 1300, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 1600, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 800, p1: 20, p2: 3, label: 'selisih alokasi ketahanan pangan (20%) dan operasional (3%)' },
-    { pagu: 1150, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 900, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 1200, p1: 20, p2: 3, label: 'selisih alokasi ketahanan pangan (20%) dan operasional (3%)' },
-    { pagu: 1450, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 700, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 1100, p1: 20, p2: 3, label: 'selisih alokasi ketahanan pangan (20%) dan operasional (3%)' },
-    { pagu: 1800, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 1500, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 600, p1: 20, p2: 3, label: 'selisih alokasi ketahanan pangan (20%) dan operasional (3%)' },
-    { pagu: 1350, p1: 20, p2: 0, label: 'alokasi minimal ketahanan pangan (20%)' },
-    { pagu: 2000, p1: 3, p2: 0, label: 'batas maksimal dana operasional Pemdes (3%)' },
-    { pagu: 1500, p1: 20, p2: 3, label: 'selisih alokasi ketahanan pangan (20%) dan operasional (3%)' },
+  // B. 30 Persentase & Anggaran Desa beragam (3 per package)
+  const pctProblems: [string, string, [string, string, string, string], string][] = [
+    ['Pagu Dana Desa Sukamaju sebesar Rp900.000.000. Berapakah selisih nominal antara alokasi ketahanan pangan (20%) dan batas maksimal operasional Pemdes (3%)?', 'Rp153.000.000', ['Rp143.000.000', 'Rp163.000.000', 'Rp173.000.000', 'Rp148.000.000'], '(20% − 3%) × Rp900.000.000 = 17% × Rp900.000.000 = Rp153.000.000.'],
+    ['Total belanja APBDes Desa Makmur tahun 2026 mencapai Rp1.400.000.000. Berapakah batas maksimal (30%) belanja untuk siltap, tunjangan, dan operasional?', 'Rp420.000.000', ['Rp380.000.000', 'Rp400.000.000', 'Rp450.000.000', 'Rp480.000.000'], '30% × Rp1.400.000.000 = Rp420.000.000 sesuai PP 11/2019.'],
+    ['Dalam penilaian Evkin TPP, bobot nilai Kepala P3MDDT 30%, PPK 60%, dan Pengguna Layanan 10%. Jika skor seorang PD berturut-turut 90, 85, dan 80, berapa nilai akhirnya?', '86', ['84', '85', '87', '88'], '(30%×90) + (60%×85) + (10%×80) = 27 + 51 + 8 = 86 (Kategori A).'],
+    ['Sebuah kegiatan PKTD jalan usaha tani beranggaran Rp160.000.000. Jika porsi upah tenaga kerja lokal ditetapkan 55%, berapakah dana yang terserap menjadi upah warga?', 'Rp88.000.000', ['Rp72.000.000', 'Rp80.000.000', 'Rp92.000.000', 'Rp96.000.000'], '55% × Rp160.000.000 = Rp88.000.000.'],
+    ['Dana Perimbangan Kabupaten Z sebesar Rp1,2 triliun dengan DAK Rp200 miliar. Berapa minimal ADD (10%) yang wajib disalurkan ke seluruh desa?', 'Rp100 miliar', ['Rp90 miliar', 'Rp110 miliar', 'Rp120 miliar', 'Rp140 miliar'], '10% × (1.200 − 200) miliar = Rp100 miliar.'],
+    ['Seleksi promosi jenjang TPP menilai FGD berbobot 60% dan Wawancara 40%. Jika nilai FGD Adi 75 dan Wawancara 70, berapa skor gabungannya?', '73', ['71', '72', '74', '75'], '(60%×75) + (40%×70) = 45 + 28 = 73 (lulus ambang batas 70).'],
+    ['Jumlah balita berisiko stunting di Desa Harapan turun dari 50 anak menjadi 34 anak setelah konvergensi e-HDW. Berapa persen penurunannya?', '32%', ['28%', '30%', '34%', '36%'], 'Penurunan = 16/50 × 100% = 32%.'],
+    ['BUMDes Sejahtera membukukan laba bersih Rp150.000.000. Jika 35% disetor sebagai PADes, berapa rupiah kontribusi ke kas desa?', 'Rp52.500.000', ['Rp45.000.000', 'Rp48.500.000', 'Rp55.000.000', 'Rp60.000.000'], '35% × Rp150.000.000 = Rp52.500.000.'],
+    ['Dari 240 peserta Musyawarah Desa, 35% merupakan perwakilan unsur perempuan dan pemuda. Berapa orang peserta dari unsur lainnya?', '156 orang', ['84 orang', '144 orang', '160 orang', '168 orang'], '65% × 240 = 156 orang.'],
+    ['Belanja pengadaan laptop balai desa seharga Rp10.000.000 mendapat potongan toko 15%. Berapa harga netto sebelum pajak?', 'Rp8.500.000', ['Rp8.000.000', 'Rp8.250.000', 'Rp8.750.000', 'Rp9.000.000'], 'Rp10.000.000 − (15% × Rp10.000.000) = Rp8.500.000.'],
+    ['Realisasi Dana Desa tahap I sebesar Rp420.000.000 dari pagu tahap I Rp500.000.000. Berapa persen daya serap anggaran tahap I?', '84%', ['80%', '82%', '86%', '88%'], '(420 / 500) × 100% = 84%.'],
+    ['Target jam kerja TPP minimal 140 jam/bulan. Jika pada minggu ketiga seorang PLD sudah mencatat 112 jam di DRP, berapa persen target bulanan yang telah terpenuhi?', '80%', ['75%', '78%', '82%', '85%'], '(112 / 140) × 100% = 80%.'],
+    ['Sebuah kecamatan memiliki 25 desa. Sebanyak 40% sudah berstatus Mandiri dan 44% berstatus Maju. Berapa jumlah desa yang masih berstatus Berkembang?', '4 desa', ['3 desa', '5 desa', '6 desa', '8 desa'], 'Sisa persentase = 100% − 84% = 16%. 16% × 25 = 4 desa.'],
+    ['Dana Desa sebesar Rp1.100.000.000 dialokasikan maksimal 3% untuk operasional Pemerintah Desa. Berapa nominal maksimal yang boleh dianggarkan?', 'Rp33.000.000', ['Rp27.500.000', 'Rp30.000.000', 'Rp35.000.000', 'Rp36.000.000'], '3% × Rp1.100.000.000 = Rp33.000.000.'],
+    ['Pembelian bahan konstruksi senilai DPP Rp20.000.000 dikenai PPN 11% dan PPh Pasal 22 sebesar 1,5%. Berapa total pajak yang dipungut Bendahara?', 'Rp2.500.000', ['Rp2.200.000', 'Rp2.300.000', 'Rp2.600.000', 'Rp2.800.000'], '(11% + 1,5%) × Rp20.000.000 = 12,5% × Rp20.000.000 = Rp2.500.000.'],
+    ['Kuota pelamar lolos administrasi CAT TPP adalah 600% dari formasi. Jika kabupaten membutuhkan 12 formasi PD, berapa maksimal pelamar yang lolos ke tahap CAT?', '72 pelamar', ['36 pelamar', '48 pelamar', '60 pelamar', '84 pelamar'], '600% × 12 = 6 × 12 = 72 pelamar.'],
+    ['Anggaran ketahanan pangan minimal 20% dari Dana Desa Rp1.250.000.000 disalurkan melalui penyertaan modal BUMDes. Berapa nominal minimalnya?', 'Rp250.000.000', ['Rp200.000.000', 'Rp225.000.000', 'Rp275.000.000', 'Rp300.000.000'], '20% × Rp1.250.000.000 = Rp250.000.000.'],
+    ['Dari 800 KK di Desa Lestari, sebanyak 12% masuk kategori miskin ekstrem pada P3KE. Setelah diverifikasi Musdesus, 25% di antaranya tidak layak karena sudah ASN/TNI. Berapa KK yang tersisa?', '72 KK', ['64 KK', '68 KK', '76 KK', '80 KK'], '12% × 800 = 96 KK. Dikurangi 25% (24 KK) = 72 KK.'],
+    ['Pendapatan Asli Desa (PADes) naik dari Rp40.000.000 pada tahun lalu menjadi Rp54.000.000 tahun ini. Berapa persentase pertumbuhannya?', '35%', ['25%', '30%', '32%', '40%'], '(14 / 40) × 100% = 35%.'],
+    ['Pagu BLT Kemiskinan Ekstrem maksimal 15% dari Dana Desa Rp800.000.000. Berapa jumlah maksimal KPM yang bisa dibiayai selama 12 bulan (@Rp300.000/bulan)?', '33 KPM', ['30 KPM', '35 KPM', '36 KPM', '40 KPM'], 'Maks dana = 15% × 800 jt = Rp120 jt. Setahun/KPM = Rp3,6 jt → 120/3,6 = 33,3 → maks 33 KPM.'],
+    ['Sewa tenda dan sound system Musdes senilai Rp4.000.000 dikenai PPh Pasal 23 sebesar 2%. Berapa rupiah uang bersih yang diterima penyedia?', 'Rp3.920.000', ['Rp3.880.000', 'Rp3.900.000', 'Rp3.940.000', 'Rp3.960.000'], 'PPh 23 = 2% × Rp4.000.000 = Rp80.000. Bersih = Rp3.920.000.'],
+    ['Dari 150 usulan warga dalam Musdus, 64% lolos verifikasi tim penyusun RKPDes untuk didanai tahun berjalan. Berapa usulan yang ditunda ke tahun berikutnya?', '54 usulan', ['48 usulan', '50 usulan', '60 usulan', '96 usulan'], '36% × 150 = 54 usulan.'],
+    ['Sebuah BUMDes menaikkan tarif air bersih desa sebesar 20% dari tarif awal Rp2.500/m³ untuk perluasan jaringan. Berapa tarif barunya?', 'Rp3.000/m³', ['Rp2.750/m³', 'Rp2.800/m³', 'Rp3.100/m³', 'Rp3.250/m³'], 'Rp2.500 + (20% × Rp2.500) = Rp3.000/m³.'],
+    ['Sisa Lebih Perhitungan Anggaran (SiLPA) tahun lalu Rp75.000.000, yang merupakan 5% dari total APBDes tahun lalu. Berapa total APBDes tahun lalu?', 'Rp1.500.000.000', ['Rp1.250.000.000', 'Rp1.350.000.000', 'Rp1.400.000.000', 'Rp1.600.000.000'], 'Rp75.000.000 / 5% = Rp75.000.000 × 20 = Rp1.500.000.000.'],
+    ['Sebanyak 18 dari 24 desa dampingan telah memublikasikan infografis APBDes di papan pengumuman dan website desa. Berapa persen kepatuhan transparansi desa tersebut?', '75%', ['65%', '70%', '72%', '80%'], '(18 / 24) × 100% = 75%.'],
+    ['Kunjungan lapangan wajib PD minimal 15 hari kerja per bulan. Jika dalam bulan yang memiliki 20 hari kerja seorang PD baru turun lapangan 12 hari, berapa persen kekurangannya dari target 15 hari?', '20%', ['15%', '25%', '30%', '40%'], 'Kurang 3 hari dari target 15 hari → (3 / 15) × 100% = 20%.'],
+    ['Biaya operasional TPK sebesar 4% dari pagu fisik Rp250.000.000 digunakan untuk ATK dan rapat. Berapa nominal biaya operasional TPK tersebut?', 'Rp10.000.000', ['Rp8.000.000', 'Rp9.000.000', 'Rp11.000.000', 'Rp12.500.000'], '4% × Rp250.000.000 = Rp10.000.000.'],
+    ['Jika hasil panen gabah petani desa meningkat dari 5 ton/ha menjadi 6,25 ton/ha berkat irigasi tersier Dana Desa, berapa persen peningkatannya?', '25%', ['20%', '22,5%', '27,5%', '30%'], '(1,25 / 5) × 100% = 25%.'],
+    ['Sebuah koperasi desa mencatat SHU Rp90.000.000, dengan pembagian 25% cadangan modal, 45% jasa anggota, dan sisanya untuk pengurus/sosial. Berapa nominal untuk pengurus/sosial?', 'Rp27.000.000', ['Rp22.500.000', 'Rp25.000.000', 'Rp30.000.000', 'Rp31.500.000'], 'Sisa = 30% × Rp90.000.000 = Rp27.000.000.'],
+    ['Pagu Dana Desa Rp1.500.000.000 mengalami efisiensi anggaran pusat sebesar 8% sebelum penyaluran. Berapa pagu efektif yang diterima desa?', 'Rp1.380.000.000', ['Rp1.350.000.000', 'Rp1.360.000.000', 'Rp1.400.000.000', 'Rp1.420.000.000'], '92% × Rp1.500.000.000 = Rp1.380.000.000.'],
   ];
-  pctConfigs.forEach((c, i) => {
-    const pct = c.p2 > 0 ? c.p1 - c.p2 : c.p1;
-    const val = (c.pagu * pct) / 100;
-    const fmt = (m: number) => `Rp${(m * 1_000_000).toLocaleString('id-ID')}`;
-    const ans = fmt(val);
-    const d1 = fmt(Math.max(1, val - 10));
-    const d2 = fmt(val + 10);
-    const d3 = fmt(val + 20);
-    const d4 = fmt(Math.max(2, val - 5));
-    list.push(
-      buildNumericQuestion(
-        seq++,
-        'Persentase & Anggaran',
-        `Pagu Dana Desa suatu desa adalah ${fmt(c.pagu)}. Berapakah nominal ${c.label}?`,
-        ans,
-        [d1, d2, d3, d4],
-        `Persentase = ${pct}%. Nominal = ${pct}% × ${fmt(c.pagu)} = ${ans}.`,
-        i + 1
-      )
-    );
+  pctProblems.forEach(([q, ans, dist, exp], i) => {
+    list.push(buildNumericQuestion(seq++, 'Persentase & Anggaran', q, ans, dist, exp, i + 1));
   });
 
-  // C. 30 Perbandingan Berbalik Nilai (3 per package)
-  const ratioConfigs: [number, number, number, string][] = [
-    [12, 15, 10, 'pekerja rabat beton'],
-    [8, 18, 12, 'pekerja drainase'],
-    [10, 12, 8, 'pekerja embung desa'],
-    [15, 16, 12, 'pekerja jalan usaha tani'],
-    [9, 20, 15, 'pekerja talud desa'],
-    [14, 15, 10, 'pekerja saluran irigasi'],
-    [16, 15, 12, 'pekerja jembatan desa'],
-    [6, 20, 10, 'pekerja posyandu'],
-    [12, 14, 8, 'pekerja pasar desa'],
-    [18, 10, 12, 'pekerja sumur bor'],
-    [10, 18, 15, 'pekerja sanitasi'],
-    [20, 9, 12, 'pekerja lumbung pangan'],
-    [8, 15, 10, 'pekerja MCK komunal'],
-    [15, 12, 9, 'pekerja rabat beton'],
-    [12, 20, 16, 'pekerja jalan desa'],
-    // Packages 6-10 (15 more)
-    [10, 24, 12, 'pekerja rehabilitasi balai desa'],
-    [14, 10, 7, 'pekerja irigasi tersier'],
-    [16, 12, 8, 'pekerja pembuatan bronjong'],
-    [9, 16, 12, 'pekerja gorong-gorong desa'],
-    [20, 15, 12, 'pekerja pembersihan saluran'],
-    [12, 18, 9, 'pekerja rabat beton dusun'],
-    [15, 14, 10, 'pekerja pengaspalan jalan desa'],
-    [8, 21, 12, 'pekerja pagar posyandu'],
-    [18, 15, 10, 'pekerja sumur resapan'],
-    [10, 16, 8, 'pekerja penahan tebing'],
-    [24, 10, 16, 'pekerja jaringan perpipaan'],
-    [12, 25, 15, 'pekerja tambatan perahu'],
-    [16, 18, 12, 'pekerja jalan setapak'],
-    [14, 20, 14, 'pekerja renovasi PAUD'],
-    [20, 18, 15, 'pekerja pembangunan TPS3R'],
+  // C. 30 Perbandingan (Berbalik Nilai, Senilai, Skala & Rasio) (3 per package)
+  const ratioProblems: [string, string, [string, string, string, string], string][] = [
+    ['Rabat beton sepanjang 200 m dikerjakan 12 warga dalam 15 hari. Jika Kepala Desa ingin menyelesaikannya dalam 10 hari, berapa total pekerja yang harus dikerahkan?', '18 pekerja', ['15 pekerja', '16 pekerja', '20 pekerja', '24 pekerja'], 'Berbalik nilai: (12 × 15) / 10 = 18 pekerja.'],
+    ['Sebuah peta wilayah desa dibuat dengan skala 1 : 25.000. Jika jarak balai desa ke dusun terjauh pada peta 6 cm, berapa km jarak sebenarnya?', '1,5 km', ['1,2 km', '1,8 km', '2,0 km', '2,5 km'], '6 × 25.000 cm = 150.000 cm = 1,5 km.'],
+    ['Tim relawan SDGs Desa berjumlah 8 orang mampu mendata seluruh KK dalam 18 hari. Berapa tambahan relawan yang diperlukan agar pendataan selesai dalam 12 hari?', '4 orang', ['2 orang', '3 orang', '6 orang', '12 orang'], 'Total butuh (8 × 18)/12 = 12 orang. Tambahan = 12 − 8 = 4 orang.'],
+    ['Untuk membangun 45 meter saluran drainase dibutuhkan 180 sak semen. Berapa sak semen yang diperlukan untuk 75 meter saluran dengan spesifikasi sama?', '300 sak', ['270 sak', '280 sak', '320 sak', '340 sak'], 'Senilai: 180/45 = 4 sak/m → 75 × 4 = 300 sak.'],
+    ['Persediaan beras di lumbung pangan desa cukup untuk 60 KK selama 24 hari. Jika terdapat tambahan 20 KK terdampak banjir, berapa hari persediaan itu akan habis?', '18 hari', ['16 hari', '19 hari', '20 hari', '22 hari'], 'Berbalik nilai: (60 × 24) / 80 = 18 hari.'],
+    ['Perbandingan anggaran bidang Pembangunan Desa dan Pemberdayaan Masyarakat adalah 7 : 3. Jika selisih kedua bidang Rp240.000.000, berapa anggaran Pemberdayaan?', 'Rp180.000.000', ['Rp160.000.000', 'Rp200.000.000', 'Rp210.000.000', 'Rp420.000.000'], 'Selisih rasio = 4 bagian = 240 jt → 1 bagian = 60 jt → 3 × 60 jt = Rp180.000.000.'],
+    ['Sepeda motor dinas PD menghabiskan 3 liter BBM untuk menempuh 135 km. Berapa liter BBM yang dibutuhkan untuk kunjungan antar-desa sejauh 225 km?', '5 liter', ['4 liter', '4,5 liter', '5,5 liter', '6 liter'], 'Senilai: 135 / 3 = 45 km/liter → 225 / 45 = 5 liter.'],
+    ['Renovasi Posyandu direncanakan selesai oleh 15 tukang dalam 16 hari. Agar segera dipakai imunisasi dalam 12 hari, berapa total tukang yang diperlukan?', '20 tukang', ['18 tukang', '19 tukang', '22 tukang', '24 tukang'], 'Berbalik nilai: (15 × 16) / 12 = 20 tukang.'],
+    ['Denah gedung BUMDes berukuran panjang 8 cm dan lebar 5 cm menggunakan skala 1 : 200. Berapa meter persegi luas bangunan sebenarnya?', '160 m²', ['120 m²', '140 m²', '180 m²', '200 m²'], 'Asli: 16 m × 10 m = 160 m².'],
+    ['Dalam Musdes hadir warga laki-laki dan perempuan dengan perbandingan 5 : 4. Jika jumlah peserta perempuan 64 orang, berapa total seluruh peserta yang hadir?', '144 orang', ['120 orang', '128 orang', '136 orang', '160 orang'], 'Laki-laki = (5/4)×64 = 80. Total = 80 + 64 = 144 orang.'],
+    ['Pompa air embung mampu mengairi sawah selama 10 jam dengan debit 15 liter/detik. Jika debit dinaikkan menjadi 25 liter/detik, berapa jam waktu pengairan?', '6 jam', ['5 jam', '7 jam', '8 jam', '9 jam'], 'Berbalik nilai: (10 × 15) / 25 = 6 jam.'],
+    ['Sebanyak 14 pekerja sanggup merampungkan pembersihan irigasi tersier dalam 10 hari. Jika hanya tersedia 7 hari sebelum masa tanam, berapa pekerja yang dibutuhkan?', '20 pekerja', ['16 pekerja', '18 pekerja', '21 pekerja', '22 pekerja'], 'Berbalik nilai: (14 × 10) / 7 = 20 pekerja.'],
+    ['Harga cetak 120 eksemplar buku profil desa adalah Rp1.800.000. Berapa biaya untuk mencetak 175 eksemplar buku yang sama?', 'Rp2.625.000', ['Rp2.450.000', 'Rp2.500.000', 'Rp2.700.000', 'Rp2.800.000'], 'Harga satuan Rp15.000 → 175 × Rp15.000 = Rp2.625.000.'],
+    ['Berdasar kecepatan 40 km/jam, seorang TAPM tiba di lokasi rapat dalam 45 menit. Jika ia ingin tiba dalam 30 menit, berapa kecepatan rata-rata yang harus ditempuh?', '60 km/jam', ['50 km/jam', '55 km/jam', '65 km/jam', '70 km/jam'], 'Berbalik nilai: (40 × 45) / 30 = 60 km/jam.'],
+    ['Rasio jumlah PLD terhadap jumlah desa binaan di Kecamatan X adalah 1 : 3. Jika kecamatan memiliki 27 desa, berapa jumlah ideal PLD sesuai rasio tersebut?', '9 orang', ['6 orang', '7 orang', '8 orang', '10 orang'], '27 / 3 = 9 orang PLD.'],
+    ['Pembangunan jembatan kayu desa dikerjakan 16 orang selama 12 hari. Karena cuaca buruk, target dipercepat menjadi 8 hari. Berapa tambahan pekerja yang diperlukan?', '8 pekerja', ['6 pekerja', '10 pekerja', '12 pekerja', '24 pekerja'], 'Total = (16 × 12) / 8 = 24 pekerja. Tambahan = 24 − 16 = 8 pekerja.'],
+    ['Jarak dua desa pada peta Kabupaten berskala 1 : 50.000 adalah 9 cm. Berapa jarak sebenarnya kedua desa tersebut?', '4,5 km', ['3,5 km', '4,0 km', '5,0 km', '5,5 km'], '9 × 50.000 cm = 450.000 cm = 4,5 km.'],
+    ['Sebanyak 12 ekor sapi ternak BUMDes menghabiskan stok pakan hijauan dalam 18 hari. Jika BUMDes menambah 6 ekor sapi lagi, berapa hari pakan tersebut habis?', '12 hari', ['9 hari', '10 hari', '14 hari', '15 hari'], 'Berbalik nilai: (12 × 18) / 18 = 12 hari.'],
+    ['Untuk membuat 60 paket PMT balita diperlukan 15 kg telur. Berapa kg telur dibutuhkan untuk menyiapkan 100 paket PMT?', '25 kg', ['20 kg', '22 kg', '28 kg', '30 kg'], 'Senilai: (15 / 60) × 100 = 25 kg.'],
+    ['Pengecatan balai desa selesai oleh 9 orang dalam 16 hari. Jika hanya dikerjakan 12 orang, berapa hari pekerjaan tersebut rampung?', '12 hari', ['10 hari', '11 hari', '13 hari', '14 hari'], 'Berbalik nilai: (9 × 16) / 12 = 12 hari.'],
+    ['Perbandingan luas lahan pertanian, permukiman, dan hutan desa adalah 5 : 3 : 2. Jika luas total wilayah desa 1.200 hektar, berapa luas hutan desa?', '240 hektar', ['200 hektar', '220 hektar', '360 hektar', '600 hektar'], '(2 / 10) × 1.200 = 240 hektar.'],
+    ['Sebuah mesin pompa mengisi tangki air bersih 6.000 liter dalam 40 menit. Berapa liter air yang terisi jika pompa beroperasi selama 1 jam 10 menit?', '10.500 liter', ['9.000 liter', '9.500 liter', '10.000 liter', '11.000 liter'], '150 liter/menit × 70 menit = 10.500 liter.'],
+    ['Proyek talud penahan tebing dijadwalkan selesai oleh 10 orang dalam 24 hari. Jika pekerjaan harus beres dalam 15 hari, berapa total pekerja yang dibutuhkan?', '16 pekerja', ['14 pekerja', '15 pekerja', '18 pekerja', '20 pekerja'], 'Berbalik nilai: (10 × 24) / 15 = 16 pekerja.'],
+    ['Tinggi tiang bendera balai desa sebenarnya 12 m digambar setinggi 4 cm di buku profil. Berapakah skala gambar tersebut?', '1 : 300', ['1 : 200', '1 : 250', '1 : 350', '1 : 400'], '4 cm : 1.200 cm = 1 : 300.'],
+    ['Sebanyak 18 pekerja sanggup memasang jaringan pipa air bersih dalam 15 hari. Setelah 5 hari bekerja, proyek terhenti 1 hari karena hujan. Berapa pekerja harus ditambah agar selesai tepat waktu?', '2 pekerja', ['1 pekerja', '3 pekerja', '4 pekerja', '5 pekerja'], 'Sisa beban = 18 × 10 = 180 orang-hari. Sisa waktu = 9 hari → butuh 20 orang → tambah 2 pekerja.'],
+    ['Rasio dana simpan pinjam perempuan dan perdagangan pada unit usaha BUMDesma adalah 3 : 2. Jika total modal Rp500.000.000, berapa modal unit perdagangan?', 'Rp200.000.000', ['Rp150.000.000', 'Rp250.000.000', 'Rp300.000.000', 'Rp350.000.000'], '(2 / 5) × Rp500.000.000 = Rp200.000.000.'],
+    ['Seorang operator Siskeudes mengetik 420 baris rincian RAB dalam 35 menit. Dengan kecepatan sama, berapa baris ia ketik dalam 50 menit?', '600 baris', ['540 baris', '560 baris', '580 baris', '620 baris'], '12 baris/menit × 50 menit = 600 baris.'],
+    ['Pembangunan TPS3R selesai oleh 20 orang dalam 18 hari. Agar rampung 3 hari lebih cepat (15 hari), berapa total pekerja yang diperlukan?', '24 pekerja', ['22 pekerja', '23 pekerja', '25 pekerja', '26 pekerja'], 'Berbalik nilai: (20 × 18) / 15 = 24 pekerja.'],
+    ['Perbandingan usia rata-rata perangkat desa dan pelamar PLD adalah 7 : 5. Jika rata-rata usia perangkat desa 42 tahun, berapa rata-rata usia pelamar PLD?', '30 tahun', ['28 tahun', '32 tahun', '34 tahun', '35 tahun'], '(5 / 7) × 42 = 30 tahun.'],
+    ['Sebuah traktor BUMDes membajak 3 hektar sawah dalam 8 jam. Jika menggunakan 2 traktor serupa secara bersamaan, berapa jam waktu untuk membajak 9 hektar?', '12 jam', ['8 jam', '10 jam', '14 jam', '16 jam'], '1 traktor butuh 24 jam untuk 9 ha; 2 traktor butuh 24 / 2 = 12 jam.'],
   ];
-  ratioConfigs.forEach(([w1, d1, d2, job], i) => {
-    const w2 = (w1 * d1) / d2;
-    list.push(
-      buildNumericQuestion(
-        seq++,
-        'Perbandingan Berbalik Nilai',
-        `Pekerjaan ${job} skema PKTD selesai oleh ${w1} orang dalam ${d1} hari. Agar selesai dalam ${d2} hari, berapa total pekerja yang dibutuhkan?`,
-        `${w2} pekerja`,
-        [`${w2 - 2} pekerja`, `${w2 + 2} pekerja`, `${w2 + 4} pekerja`, `${Math.max(1, w2 - 4)} pekerja`],
-        `Perbandingan berbalik nilai: ${w1} × ${d1} = x × ${d2} → x = ${w1 * d1} / ${d2} = ${w2} pekerja.`,
-        i + 2
-      )
-    );
+  ratioProblems.forEach(([q, ans, dist, exp], i) => {
+    list.push(buildNumericQuestion(seq++, 'Perbandingan & Rasio', q, ans, dist, exp, i + 2));
   });
 
   // D. 30 Aritmatika Cepat (3 per package)

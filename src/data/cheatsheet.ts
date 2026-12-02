@@ -24,7 +24,7 @@ export const CHEATSHEET_SECTIONS: CheatsheetSection[] = [
     rows: [
       { label: 'Masa Jabatan Kades (UU 3/2024)', value: '8 Tahun × Maks. 2 Periode', note: 'Pasal 39; Kades 2 periode sebelum UU berlaku boleh 1 periode lagi (Pasal 118e)' },
       { label: 'Tunjangan Purnatugas (UU 3/2024)', value: '1 Kali di Akhir Masa Jabatan', note: 'Untuk Kades, BPD, dan Perangkat Desa sesuai kemampuan keuangan desa' },
-      { label: 'RPJMDes', value: 'Jangka 6 Tahun', note: 'Dijabarkan setiap tahun ke dalam RKPDes (1 tahun)' },
+      { label: 'RPJMDes (UU 3/2024 & Kepmen 294/2025)', value: 'Jangka 8 Tahun', note: 'Mengikuti masa jabatan Kades 8 tahun; dijabarkan tiap tahun ke RKPDes (1 tahun)' },
       { label: 'Penyusunan & Penetapan RKPDes', value: 'Mulai Juli → Maks. Akhir September', note: 'Tim Penyusun RKPDes 7–11 orang (wajib ada keterwakilan perempuan)' },
       { label: 'Penetapan Perdes APBDes', value: 'Maks. 31 Desember Tahun Sebelumnya', note: 'Jika terlambat: Dana Desa Tahap I tertunda & hanya boleh belanja mengikat via Perkades' },
       { label: 'Evaluasi Raperdes APBDes', value: 'Maks. 3 Hari Kerja ke Bupati/Camat', note: 'Waktu evaluasi oleh Bupati/Camat maksimal 20 hari kerja' },
@@ -90,7 +90,10 @@ export const CHEATSHEET_SECTIONS: CheatsheetSection[] = [
       { label: '4 Strata BUMDes', value: 'Perintis → Pemula → Berkembang → Maju', note: 'Pemeringkatan resmi Kemendesa PDT' },
       { label: '5 Paket Konvergensi Stunting', value: '1. KIA • 2. Konseling Gizi • 3. Air Bersih & Sanitasi • 4. Perlindungan Sosial • 5. PAUD', note: 'Dipantau KPM via e-HDW & Scorecard sebelum Rembuk Stunting' },
       { label: 'Alat PRA (Partisipatif)', value: 'Pemetaan Desa • Kalender Musim • Diagram Venn', note: 'Kalender Musim memetakan hujan, tanam-panen, paceklik; Diagram Venn memetakan relasi lembaga' },
-      { label: 'Jenjang & Peran TPP', value: 'PLD (1–4 Desa) • PD (Kecamatan) • TAPM (Kab/Prov/Pusat)', note: 'Peran: Fasilitator, Edukator, Mediator, Advokat — DILARANG jadi kontraktor/suplier/pengurus parpol' },
+      { label: 'Jenjang & Peran TPP (Permendesa 3/2025)', value: 'PLD (Desa) • PD & PT (Kec) • TAPM (Kab/Prov/Pusat)', note: '4 Fungsi: Fasilitasi, Edukasi, Mediasi, Advokasi — DILARANG jadi pemborong/suplier/pengurus parpol' },
+      { label: 'Jam Kerja & Kunjungan Lapangan (Kepmen 294/2025)', value: '8–12 Jam/Hari (Min. 140 Jam/Bln) • Kunjungan: PLD/PD ≥15 Hari, TAPM Kab ≥10 Hari', note: 'Wajib catat di DRP (SID) ber-geotagging + Laporan Kunjungan Lapangan akhir bulan' },
+      { label: 'Evaluasi Kinerja (Evkin) & Sanksi TPP', value: 'Bobot: P3MDDT 30% + PPK 60% + Pengguna Layanan 10%', note: 'Triwulanan (A:81–100, B:61–80, C:≤60); Sanksi: SP (maks 2×) → Demosi (maks 1×, bukan PLD) → PHK' },
+      { label: 'Hak Cuti & Promosi TPP (Kepmen 294/2025)', value: 'Cuti Tahunan 12 Hari (min kerja 3 bln) • Melahirkan 3 Bln • Resign min 6 Bln', note: 'Promosi: min 2 thn, Evkin A 2× berturut, tanpa SP, lulus Wawancara (40%) + FGD (60%) min 70' },
     ],
   },
   {
