@@ -43,7 +43,8 @@ interface HomeDashboardProps {
   history: ExamResult[];
   activeSession: ActiveExamSession | null;
   drillingState: DrillingState;
-  initialSubpage?: DashboardSubpage;
+  subpage: DashboardSubpage;
+  onChangeSubpage: (next: DashboardSubpage) => void;
   onStartPackage: (pkg: TryoutPackage) => void;
   onResumeSession: () => void;
   onDiscardSession: () => void;
@@ -59,7 +60,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   history,
   activeSession,
   drillingState,
-  initialSubpage = 'home',
+  subpage,
+  onChangeSubpage,
   onStartPackage,
   onResumeSession,
   onDiscardSession,
@@ -69,7 +71,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onDeleteResult,
   onDeletePackageHistory,
 }) => {
-  const [subpage, setSubpage] = useState<DashboardSubpage>(initialSubpage);
+  const setSubpage = onChangeSubpage;
   const [historyFilterPkg, setHistoryFilterPkg] = useState<string>('all');
 
   const regularHistory = useMemo(
@@ -282,7 +284,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   Menu Utama Simulasi
                 </h2>
                 <span className="text-xs font-semibold text-slate-400">
-                  5 Paket Soal Resmi TPP
+                  {packages.length} Paket Soal Resmi TPP
                 </span>
               </div>
 
@@ -548,7 +550,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   Pilih Paket Tryout CAT TPP
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
-                  5 paket simulasi lengkap mencakup seluruh kisi-kisi seleksi Pendamping Desa
+                  {packages.length} paket simulasi lengkap (Paket 1–5 Standar Resmi & Paket 6–10 FR Peserta)
                 </p>
               </div>
             </div>
@@ -979,7 +981,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               </button>
               <div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  Performa 5 Paket Soal
+                  Performa {packages.length} Paket Soal
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
                   Ringkasan status kelulusan dan nilai terakhir pada seluruh paket

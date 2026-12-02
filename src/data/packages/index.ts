@@ -65,10 +65,65 @@ export const TRYOUT_PACKAGES: TryoutPackage[] = [
     title: 'Paket 5: Simulasi Akhir HOTS CAT TPP (100 Soal)',
     badge: 'Standar Resmi 2027',
     description:
-      'Pemantapan akhir 100 soal / 90 menit: TKA HOTS (A–E), Wawasan Kebangsaan (A–D), dan Analisis Regulasi & Lapangan TPP 2027 (A–D).',
+      'Pemantapan 100 soal / 90 menit: TKA HOTS (A–E), Wawasan Kebangsaan (A–D), dan Analisis Regulasi & Lapangan TPP 2027 (A–D).',
     durationMinutes: 90,
     theme: 'standard',
     questions: buildPackageQuestions(4),
+  },
+  {
+    id: 'paket-6',
+    shortCode: 'PKT6',
+    title: 'Paket 6: FR Peserta & Kualifikasi TPP 2027 (100 Soal)',
+    badge: 'FR CAT TPP',
+    description:
+      'Berbasis FR peserta CAT TPP: aturan perangkat & FIFO 2027, kasus program di luar RKPDes, konflik warga/TPK, serta TKA & TWK terbaru.',
+    durationMinutes: 90,
+    theme: 'standard',
+    questions: buildPackageQuestions(5),
+  },
+  {
+    id: 'paket-7',
+    shortCode: 'PKT7',
+    title: 'Paket 7: FR Studi Kasus Lapangan & Pemerintahan (100 Soal)',
+    badge: 'FR CAT TPP',
+    description:
+      'Berbasis FR ujian CAT: PAW Kades, Musdes sepi, keterlambatan upah PKTD, PRA (Diagram Venn & Transek), serta TKA/TWK terpadu.',
+    durationMinutes: 90,
+    theme: 'standard',
+    questions: buildPackageQuestions(6),
+  },
+  {
+    id: 'paket-8',
+    shortCode: 'PKT8',
+    title: 'Paket 8: FR Pengawasan, Siskeudes & Dominasi Elit (100 Soal)',
+    badge: 'FR CAT TPP',
+    description:
+      'Berbasis FR CAT TPP: proyek mangkrak, dominasi elit desa di Musdes, sinergi PKH/KPM, pajak belanja desa, dan TKA kuantitatif.',
+    durationMinutes: 90,
+    theme: 'standard',
+    questions: buildPackageQuestions(7),
+  },
+  {
+    id: 'paket-9',
+    shortCode: 'PKT9',
+    title: 'Paket 9: FR Strategi CAT, BUMDesma & Konflik Sosial (100 Soal)',
+    badge: 'FR CAT TPP',
+    description:
+      'Berbasis FR peserta: periodisasi 16 thn UU 3/2024, rangkap jabatan BPD, audit BUMDes, strategi waktu 54 detik/soal, dan TKA/TWK.',
+    durationMinutes: 90,
+    theme: 'standard',
+    questions: buildPackageQuestions(8),
+  },
+  {
+    id: 'paket-10',
+    shortCode: 'PKT10',
+    title: 'Paket 10: FR HOTS Pemantapan Nasional TPP 2027 (100 Soal)',
+    badge: 'FR HOTS 2027',
+    description:
+      'Simulasi final tingkat HOTS berbasis FR nasional: kendala PLN saat CAT, verivali data sosial, konflik kepentingan, pajak PKP, & TKA HOTS.',
+    durationMinutes: 90,
+    theme: 'standard',
+    questions: buildPackageQuestions(9),
   },
 ];
 
