@@ -32,7 +32,7 @@ export const RegulationMasteryView: React.FC<RegulationMasteryViewProps> = ({ on
               Materi Dasar TKA & Regulasi TPP
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">
-              Ringkasan 3 klaster Tes Kemampuan Akademik (TWK, Verbal, Numerik) dan 3 klaster Teknis Desa
+              Ringkasan 3 klaster resmi CAT TPP: TKA (5 opsi A–E), TWK (4 opsi A–D), dan Teknis Pendampingan (4 opsi A–D)
             </p>
           </div>
         </div>

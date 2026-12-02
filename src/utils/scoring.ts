@@ -30,16 +30,14 @@ export function calculateExamResult(
       subtopicWrongs: Record<string, number>;
     }
   > = {
+    tka: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
     twk: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    tka_verbal: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    tka_numerik: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    regulasi_keuangan: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    pemberdayaan_bumdes: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
-    tupoksi_etika: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
+    teknis: { total: 0, correct: 0, wrong: 0, unanswered: 0, subtopicWrongs: {} },
   };
 
   for (const q of pkg.questions) {
     const bucket = catBuckets[q.category];
+    if (!bucket) continue;
     bucket.total += 1;
 
     const userAns = answers[q.id];

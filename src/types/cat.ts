@@ -1,12 +1,6 @@
-export type OptionKey = 'A' | 'B' | 'C' | 'D';
+export type OptionKey = 'A' | 'B' | 'C' | 'D' | 'E';
 
-export type CategoryId =
-  | 'twk'
-  | 'tka_verbal'
-  | 'tka_numerik'
-  | 'regulasi_keuangan'
-  | 'pemberdayaan_bumdes'
-  | 'tupoksi_etika';
+export type CategoryId = 'tka' | 'twk' | 'teknis';
 
 export interface QuestionOption {
   key: OptionKey;

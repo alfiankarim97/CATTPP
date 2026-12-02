@@ -2,76 +2,52 @@ import { CategoryId } from '../types/cat';
 
 export interface CategoryMeta {
   id: CategoryId;
-  group: 'TKA' | 'Teknis Desa';
   name: string;
   shortName: string;
+  optionFormat: string;
+  questionCountPerPackage: number;
   description: string;
   passingGradePercent: number;
   color: string;
 }
 
+// Kemendesa PDT menggunakan sistem pemeringkatan (ranking 300% / 3x kuota menuju wawancara).
+// Nilai 65.0 digunakan sebagai target skor latihan pribadi pada simulasi ini.
 export const PASSING_GRADE_TOTAL = 65.0;
 
 export const CATEGORIES: CategoryMeta[] = [
   {
-    id: 'twk',
-    group: 'TKA',
-    name: 'Tes Wawasan Kebangsaan (TWK)',
-    shortName: 'TWK',
+    id: 'tka',
+    name: 'Tes Kemampuan Akademik (TKA)',
+    shortName: 'TKA (5 Opsi A–E)',
+    optionFormat: '5 Opsi (A–E)',
+    questionCountPerPackage: 35,
     description:
-      'Pancasila, UUD 1945, Bhinneka Tunggal Ika, NKRI, tata negara, integritas, dan wawasan kebangsaan.',
+      'Penalaran Verbal (sinonim, antonim, analogi, silogisme, analitis) dan Numerik/Kuantitatif (deret angka, aritmatika cepat, persentase, perbandingan, soal cerita).',
     passingGradePercent: 60,
     color: '#2563eb',
   },
   {
-    id: 'tka_verbal',
-    group: 'TKA',
-    name: 'TKA Verbal & Penalaran Logis',
-    shortName: 'TKA Verbal & Logika',
+    id: 'twk',
+    name: 'Tes Wawasan Kebangsaan (TWK)',
+    shortName: 'TWK (4 Opsi A–D)',
+    optionFormat: '4 Opsi (A–D)',
+    questionCountPerPackage: 25,
     description:
-      'Sinonim, antonim, analogi kata, penarikan kesimpulan silogisme, dan penalaran analitis.',
+      'Pancasila, UUD 1945, Bhinneka Tunggal Ika, NKRI, sistem ketatanegaraan, sejarah kebangsaan, integritas, dan bela negara.',
     passingGradePercent: 60,
     color: '#7c3aed',
   },
   {
-    id: 'tka_numerik',
-    group: 'TKA',
-    name: 'TKA Numerik & Kuantitatif',
-    shortName: 'TKA Numerik',
+    id: 'teknis',
+    name: 'Tes Kemampuan Teknis Pendampingan',
+    shortName: 'Teknis Pendampingan (4 Opsi A–D)',
+    optionFormat: '4 Opsi (A–D)',
+    questionCountPerPackage: 40,
     description:
-      'Deret angka, aritmatika cepat, persentase, perbandingan kuantitatif, dan soal cerita hitungan.',
-    passingGradePercent: 60,
-    color: '#0891b2',
-  },
-  {
-    id: 'regulasi_keuangan',
-    group: 'Teknis Desa',
-    name: 'Regulasi, Pemerintahan & Keuangan Desa',
-    shortName: 'Regulasi & Keuangan',
-    description:
-      'UU No. 3/2024 jo. UU No. 6/2014, BPD, LKD, Permendagri 20/2018, RPJMDes, RKPDes, APBDes, Musdes, PKTD, dan ADD.',
+      'UU No. 3/2024 jo. UU No. 6/2014 tentang Desa, Permendagri 20/2018 (APBDes/RKPDes/PKTD), Prioritas Dana Desa & 18 Goals SDGs Desa, PP 11/2021 BUMDes/BUMDesma, serta Tupoksi & Kode Etik TPP.',
     passingGradePercent: 60,
     color: '#059669',
-  },
-  {
-    id: 'pemberdayaan_bumdes',
-    group: 'Teknis Desa',
-    name: 'Dana Desa, SDGs, BUMDes & Pemberdayaan',
-    shortName: 'SDGs & BUMDes',
-    description:
-      'Prioritas Dana Desa, 18 Goals SDGs Desa, stunting, kemiskinan ekstrem, IDM, PP 11/2021 BUMDes & BUMDesma.',
-    passingGradePercent: 60,
-    color: '#d97706',
-  },
-  {
-    id: 'tupoksi_etika',
-    group: 'Teknis Desa',
-    name: 'Tupoksi, Kode Etik & Studi Kasus TPP',
-    shortName: 'Tupoksi & Etika TPP',
-    description:
-      'Peran PLD, PD, dan TAPM, fasilitasi partisipatif, kode etik, larangan rangkap jabatan, dan studi kasus lapangan.',
-    passingGradePercent: 60,
-    color: '#e11d48',
   },
 ];
 

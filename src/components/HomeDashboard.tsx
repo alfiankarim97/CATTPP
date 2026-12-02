@@ -318,7 +318,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                       Materi Dasar
                     </div>
                     <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
-                      6 Klaster TKA & Teknis
+                      3 Klaster Resmi
                     </div>
                   </div>
                 </button>

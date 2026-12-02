@@ -164,7 +164,8 @@ export const ExamInterface: React.FC<ExamInterfaceProps> = ({
         return;
       }
       const key = e.key.toUpperCase();
-      if (key === 'A' || key === 'B' || key === 'C' || key === 'D') {
+      const validKeys = currentQuestion.options.map((o) => o.key);
+      if (validKeys.includes(key as OptionKey)) {
         selectOption(key as OptionKey);
       } else if (e.key === 'ArrowRight') {
         setCurrentIndex((i) => Math.min(tryoutPackage.questions.length - 1, i + 1));
@@ -179,6 +180,7 @@ export const ExamInterface: React.FC<ExamInterfaceProps> = ({
   }, [
     isPaletteOpen,
     isSubmitOpen,
+    currentQuestion.options,
     selectOption,
     toggleFlag,
     tryoutPackage.questions.length,
@@ -295,7 +297,7 @@ export const ExamInterface: React.FC<ExamInterfaceProps> = ({
               )}
             </div>
             <span className="hidden sm:inline text-[11px] font-medium text-slate-400">
-              Pintasan: A, B, C, D • R (Ragu) • ← / →
+              Pintasan: A–{currentQuestion.options[currentQuestion.options.length - 1]?.key || 'D'} • R (Ragu) • ← / →
             </span>
           </div>
 
