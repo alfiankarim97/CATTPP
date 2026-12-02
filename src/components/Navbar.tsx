@@ -63,40 +63,40 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
           </div>
         </button>
 
-        <nav className="flex items-center gap-1 sm:gap-2 shrink-0">
+        <nav className="flex items-center gap-1.5 sm:gap-2">
           <button
             onClick={() => onNavigate('home')}
-            className={`min-h-[38px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               currentView === 'home' || currentView === 'result' || currentView === 'review'
                 ? 'bg-sky-600 text-white shadow-xs'
                 : 'text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
           >
-            <LayoutDashboard className="w-4 h-4 shrink-0" />
-            <span className="hidden xs:inline sm:inline">Home</span>
+            <LayoutDashboard className="w-4 h-4" />
+            <span className="hidden sm:inline">Dashboard</span>
           </button>
 
           <button
             onClick={() => onNavigate('analytics')}
-            className={`min-h-[38px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               currentView === 'analytics'
                 ? 'bg-sky-600 text-white shadow-xs'
                 : 'text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
           >
-            <BarChart3 className="w-4 h-4 shrink-0" />
+            <BarChart3 className="w-4 h-4" />
             <span className="hidden sm:inline">Analisis</span>
           </button>
 
           <button
             onClick={() => onNavigate('guide')}
-            className={`min-h-[38px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               currentView === 'guide'
                 ? 'bg-sky-600 text-white shadow-xs'
                 : 'text-slate-300 hover:bg-slate-800 hover:text-white'
             }`}
           >
-            <BookOpenCheck className="w-4 h-4 shrink-0" />
+            <BookOpenCheck className="w-4 h-4" />
             <span className="hidden sm:inline">Panduan</span>
           </button>
         </nav>

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Navbar, TopView } from './components/Navbar';
 import { HomeDashboard, DashboardSubpage } from './components/HomeDashboard';
 import { ExamInterface } from './components/ExamInterface';
@@ -33,12 +33,6 @@ import {
   saveDrillingState,
 } from './utils/drilling';
 
-interface AppHistoryState {
-  catApp: true;
-  view: TopView;
-  subpage: DashboardSubpage;
-}
-
 export function App() {
   const [view, setView] = useState<TopView>('home');
   const [dashboardSubpage, setDashboardSubpage] = useState<DashboardSubpage>('home');
@@ -60,78 +54,11 @@ export function App() {
     [history]
   );
 
-  // Push browser history state so mobile hardware/gesture Back button returns to previous view
-  const pushNavState = useCallback(
-    (nextView: TopView, nextSubpage: DashboardSubpage = 'home', replace = false) => {
-      const state: AppHistoryState = {
-        catApp: true,
-        view: nextView,
-        subpage: nextSubpage,
-      };
-      if (replace) {
-        window.history.replaceState(state, '');
-      } else {
-        window.history.pushState(state, '');
-      }
-    },
-    []
-  );
-
-  useEffect(() => {
-    // Initialize root history entry on mount
-    if (!window.history.state?.catApp) {
-      pushNavState('home', 'home', true);
-    }
-
-    const handlePopState = (event: PopStateEvent) => {
-      const st = event.state as Partial<AppHistoryState> | null;
-      // Ignore modal-close popstate handled inside ExamInterface
-      if (st && (st as { modal?: boolean }).modal) {
-        return;
-      }
-      if (st?.catApp && st.view) {
-        if (st.view !== 'exam') {
-          setActiveSession(getActiveSession());
-        }
-        setView(st.view);
-        setDashboardSubpage(st.subpage || 'home');
-      } else {
-        // Fallback: return cleanly to main dashboard instead of exiting app unexpectedly
-        setActiveSession(getActiveSession());
-        setView('home');
-        setDashboardSubpage('home');
-      }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, [pushNavState]);
-
   const handleNavigate = (target: 'home' | 'analytics' | 'guide') => {
     if (target === 'home') {
-      if (view !== 'home' || dashboardSubpage !== 'home') {
-        pushNavState('home', 'home');
-      }
       setDashboardSubpage('home');
-    } else if (view !== target) {
-      pushNavState(target, 'home');
     }
     setView(target);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleChangeSubpage = (nextSub: DashboardSubpage) => {
-    if (nextSub === 'home' && dashboardSubpage !== 'home') {
-      // If user clicked the in-app Back arrow, pop history if possible so stack stays clean
-      if (window.history.state?.subpage === dashboardSubpage) {
-        window.history.back();
-        return;
-      }
-    }
-    if (nextSub !== dashboardSubpage) {
-      pushNavState('home', nextSub);
-    }
-    setDashboardSubpage(nextSub);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -139,7 +66,6 @@ export function App() {
     clearActiveSession();
     setActiveSession(null);
     setActivePackage(pkg);
-    pushNavState('exam', dashboardSubpage);
     setView('exam');
   };
 
@@ -151,14 +77,12 @@ export function App() {
         activeSession.drillingRound || drillingState.round
       );
       setActivePackage(drillPkg);
-      pushNavState('exam', dashboardSubpage);
       setView('exam');
       return;
     }
     const pkg = getPackageById(activeSession.packageId);
     if (pkg) {
       setActivePackage(pkg);
-      pushNavState('exam', dashboardSubpage);
       setView('exam');
     }
   };
@@ -183,7 +107,6 @@ export function App() {
     clearActiveSession();
     setActiveSession(null);
     setActivePackage(drillPkg);
-    pushNavState('exam', 'drilling');
     setView('exam');
   };
 
@@ -203,6 +126,7 @@ export function App() {
     setActiveSession(null);
 
     if (activePackage.isDrilling) {
+      // Mark correctly answered drilling questions as mastered in current round
       const newlyMastered = new Set(drillingState.masteredKeys);
       for (const q of activePackage.questions) {
         if (
@@ -229,19 +153,13 @@ export function App() {
 
     setActiveResult(result);
     setReviewQuestions(activePackage.questions);
-    // Replace exam state with result so hardware Back from result goes to Dashboard, not back into finished exam
-    pushNavState('result', 'home', true);
     setView('result');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleExitExam = () => {
     setActiveSession(getActiveSession());
-    if (window.history.state?.view === 'exam') {
-      window.history.back();
-    } else {
-      setView('home');
-    }
+    setView('home');
   };
 
   const handleReviewResult = (res: ExamResult) => {
@@ -252,7 +170,6 @@ export function App() {
       const pkg = getPackageById(res.packageId);
       setReviewQuestions(pkg ? pkg.questions : []);
     }
-    pushNavState('review', dashboardSubpage);
     setView('review');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -268,17 +185,17 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <Navbar currentView={view} onNavigate={handleNavigate} />
 
       {view === 'home' && (
         <HomeDashboard
+          key={dashboardSubpage}
           packages={TRYOUT_PACKAGES}
           history={history}
           activeSession={activeSession}
           drillingState={drillingState}
-          subpage={dashboardSubpage}
-          onChangeSubpage={handleChangeSubpage}
+          initialSubpage={dashboardSubpage}
           onStartPackage={handleStartPackage}
           onResumeSession={handleResumeSession}
           onDiscardSession={handleDiscardSession}
@@ -303,23 +220,15 @@ export function App() {
         <ResultView
           result={activeResult}
           onGoHome={() => {
-            pushNavState('home', 'home');
             setDashboardSubpage('home');
             setView('home');
           }}
           onRetry={() => {
             if (activePackage) handleStartPackage(activePackage);
           }}
-          onReview={() => {
-            pushNavState('review', 'home');
-            setView('review');
-          }}
-          onViewAnalytics={() => {
-            pushNavState('analytics', 'home');
-            setView('analytics');
-          }}
+          onReview={() => setView('review')}
+          onViewAnalytics={() => setView('analytics')}
           onStartDrilling={() => {
-            pushNavState('home', 'drilling');
             setDashboardSubpage('drilling');
             setView('home');
           }}
@@ -331,9 +240,7 @@ export function App() {
           result={activeResult}
           questions={reviewQuestions}
           onBack={() => {
-            if (window.history.state?.view === 'review') {
-              window.history.back();
-            } else if (activePackage) {
+            if (activePackage) {
               setView('result');
             } else {
               setView('home');
@@ -353,7 +260,6 @@ export function App() {
       {view === 'guide' && (
         <GuideView
           onStartSimulation={() => {
-            pushNavState('home', 'packages');
             setDashboardSubpage('packages');
             setView('home');
           }}

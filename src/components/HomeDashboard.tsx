@@ -43,8 +43,7 @@ interface HomeDashboardProps {
   history: ExamResult[];
   activeSession: ActiveExamSession | null;
   drillingState: DrillingState;
-  subpage: DashboardSubpage;
-  onChangeSubpage: (next: DashboardSubpage) => void;
+  initialSubpage?: DashboardSubpage;
   onStartPackage: (pkg: TryoutPackage) => void;
   onResumeSession: () => void;
   onDiscardSession: () => void;
@@ -60,8 +59,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   history,
   activeSession,
   drillingState,
-  subpage,
-  onChangeSubpage,
+  initialSubpage = 'home',
   onStartPackage,
   onResumeSession,
   onDiscardSession,
@@ -71,7 +69,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onDeleteResult,
   onDeletePackageHistory,
 }) => {
-  const setSubpage = onChangeSubpage;
+  const [subpage, setSubpage] = useState<DashboardSubpage>(initialSubpage);
   const [historyFilterPkg, setHistoryFilterPkg] = useState<string>('all');
 
   const regularHistory = useMemo(
@@ -284,7 +282,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   Menu Utama Simulasi
                 </h2>
                 <span className="text-xs font-semibold text-slate-400">
-                  {packages.length} Paket Soal Resmi TPP
+                  5 Paket Soal Resmi TPP
                 </span>
               </div>
 
@@ -317,10 +315,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   </div>
                   <div>
                     <div className="font-extrabold text-xs sm:text-sm text-slate-900">
-                      Materi & Cheatsheet
+                      Materi Dasar
                     </div>
                     <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
-                      Hafalan Cepat
+                      3 Klaster Resmi
                     </div>
                   </div>
                 </button>
@@ -550,7 +548,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   Pilih Paket Tryout CAT TPP
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
-                  {packages.length} paket simulasi lengkap (Paket 1–5 Standar Resmi & Paket 6–10 FR Peserta)
+                  5 paket simulasi lengkap mencakup seluruh kisi-kisi seleksi Pendamping Desa
                 </p>
               </div>
             </div>
@@ -981,7 +979,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               </button>
               <div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  Performa {packages.length} Paket Soal
+                  Performa 5 Paket Soal
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
                   Ringkasan status kelulusan dan nilai terakhir pada seluruh paket

@@ -43,10 +43,10 @@ export const GuideView: React.FC<GuideViewProps> = ({ onStartSimulation }) => {
             <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
               <Clock className="w-5 h-5" />
             </div>
-            <h3 className="font-extrabold text-sm text-slate-900">10 Paket • 100 Soal/Paket</h3>
+            <h3 className="font-extrabold text-sm text-slate-900">100 Soal • 90 Menit</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Tersedia 10 paket simulasi (Paket 1–5 Standar Resmi & Paket 6–10 FR Peserta, total
-              1.000 soal). Durasi 90 menit/paket.
+              Tersedia 5 paket simulasi resmi (total 500 soal). Rata-rata waktu ideal adalah 54
+              detik per soal.
             </p>
           </div>
 
