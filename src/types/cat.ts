@@ -31,6 +31,7 @@ export interface TryoutPackage {
   questions: Question[];
   isDrilling?: boolean;
   theme?: 'standard' | 'drilling';
+  difficulty?: 'standard' | 'fr' | 'hard' | 'extreme';
   drillingRound?: number;
 }
 

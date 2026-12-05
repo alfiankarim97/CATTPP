@@ -56,6 +56,20 @@ export const ExamInterface: React.FC<ExamInterfaceProps> = ({
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [isSubmitOpen, setIsSubmitOpen] = useState(false);
 
+  // Close exam modals on mobile hardware/browser back button
+  useEffect(() => {
+    if (!isPaletteOpen && !isSubmitOpen) return;
+    window.history.pushState({ view: 'exam', modal: true }, '');
+    const handleModalPop = () => {
+      setIsPaletteOpen(false);
+      setIsSubmitOpen(false);
+    };
+    window.addEventListener('popstate', handleModalPop);
+    return () => {
+      window.removeEventListener('popstate', handleModalPop);
+    };
+  }, [isPaletteOpen, isSubmitOpen]);
+
   const currentQuestion = tryoutPackage.questions[currentIndex];
   const currentAnswer = answers[currentQuestion.id];
   const pointsPerQuestion = Number((100 / tryoutPackage.questions.length).toFixed(2));

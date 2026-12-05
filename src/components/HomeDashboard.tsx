@@ -43,7 +43,8 @@ interface HomeDashboardProps {
   history: ExamResult[];
   activeSession: ActiveExamSession | null;
   drillingState: DrillingState;
-  initialSubpage?: DashboardSubpage;
+  subpage: DashboardSubpage;
+  onChangeSubpage: (next: DashboardSubpage) => void;
   onStartPackage: (pkg: TryoutPackage) => void;
   onResumeSession: () => void;
   onDiscardSession: () => void;
@@ -59,7 +60,8 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   history,
   activeSession,
   drillingState,
-  initialSubpage = 'home',
+  subpage,
+  onChangeSubpage,
   onStartPackage,
   onResumeSession,
   onDiscardSession,
@@ -69,8 +71,11 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onDeleteResult,
   onDeletePackageHistory,
 }) => {
-  const [subpage, setSubpage] = useState<DashboardSubpage>(initialSubpage);
+  const setSubpage = onChangeSubpage;
   const [historyFilterPkg, setHistoryFilterPkg] = useState<string>('all');
+  const [pkgDifficultyFilter, setPkgDifficultyFilter] = useState<
+    'all' | 'standard' | 'fr' | 'hard' | 'extreme'
+  >('all');
 
   const regularHistory = useMemo(
     () => history.filter((h) => !h.isDrilling),
@@ -282,7 +287,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   Menu Utama Simulasi
                 </h2>
                 <span className="text-xs font-semibold text-slate-400">
-                  5 Paket Soal Resmi TPP
+                  {packages.length} Paket Soal Resmi TPP
                 </span>
               </div>
 
@@ -315,10 +320,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   </div>
                   <div>
                     <div className="font-extrabold text-xs sm:text-sm text-slate-900">
-                      Materi Dasar
+                      Materi & Cheatsheet
                     </div>
                     <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
-                      3 Klaster Resmi
+                      Hafalan Cepat
                     </div>
                   </div>
                 </button>
@@ -548,26 +553,79 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   Pilih Paket Tryout CAT TPP
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
-                  5 paket simulasi lengkap mencakup seluruh kisi-kisi seleksi Pendamping Desa
+                  {packages.length} paket simulasi lengkap (Paket 1–5 Standar, 6–10 FR, 11–15 Hard &amp; 16–20 Ekstrem)
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {packages.map((pkg) => {
-                const last = latestByPackage[pkg.id];
-                const lastWrong = last ? last.wrongAnswers + last.unanswered : 0;
-
+            <div className="flex flex-wrap gap-2">
+              {(
+                [
+                  { id: 'all', label: `Semua (${packages.length})` },
+                  { id: 'standard', label: 'Standar (5)' },
+                  { id: 'fr', label: 'FR Peserta (5)' },
+                  { id: 'hard', label: 'Hard (5)' },
+                  { id: 'extreme', label: 'Ekstrem (5)' },
+                ] as const
+              ).map((tab) => {
+                const active = pkgDifficultyFilter === tab.id;
                 return (
-                  <div
-                    key={pkg.id}
-                    className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-all"
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setPkgDifficultyFilter(tab.id)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all border ${
+                      active
+                        ? tab.id === 'extreme'
+                          ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                          : tab.id === 'hard'
+                          ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
+                          : 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }`}
                   >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 text-[11px] font-extrabold">
-                          {pkg.badge}
-                        </span>
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {packages
+                .filter((pkg) => {
+                  if (pkgDifficultyFilter === 'all') return true;
+                  const diff =
+                    pkg.difficulty ||
+                    (pkg.badge.toUpperCase().includes('FR') ? 'fr' : 'standard');
+                  return diff === pkgDifficultyFilter;
+                })
+                .map((pkg) => {
+                  const last = latestByPackage[pkg.id];
+                  const lastWrong = last ? last.wrongAnswers + last.unanswered : 0;
+                  const diff =
+                    pkg.difficulty ||
+                    (pkg.badge.toUpperCase().includes('FR') ? 'fr' : 'standard');
+                  const badgeClass =
+                    diff === 'extreme'
+                      ? 'bg-rose-50 text-rose-800 border-rose-200'
+                      : diff === 'hard'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      : diff === 'fr'
+                      ? 'bg-indigo-50 text-indigo-800 border-indigo-200'
+                      : 'bg-sky-50 text-sky-800 border-sky-200';
+
+                  return (
+                    <div
+                      key={pkg.id}
+                      className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-all"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`px-2.5 py-1 rounded-lg border text-[11px] font-extrabold ${badgeClass}`}
+                          >
+                            {pkg.badge}
+                          </span>
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
                           <Clock className="w-3.5 h-3.5" />
                           {pkg.durationMinutes} mnt • {pkg.questions.length} Soal
@@ -979,7 +1037,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               </button>
               <div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  Performa 5 Paket Soal
+                  Performa {packages.length} Paket Soal
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
                   Ringkasan status kelulusan dan nilai terakhir pada seluruh paket
